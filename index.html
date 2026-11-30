@@ -1715,6 +1715,90 @@ html[style*="font-size: 130%"] .st-body{grid-template-columns:9.5rem minmax(0,1f
 #stStage,#plStage,.st-thumb{color-scheme:light}
 .st-start h1:focus{outline:none}
 
+/* ===== Revisi uji coba (30 Nov 2026) ===== */
+:root{--tint-indigo:#eeecff;--tint-gold:#fdf2d8;--tint-teal:#e2f5f0;--tint-blue:#e6f0ff}
+[data-theme="dark"]{--tint-indigo:#23224a;--tint-gold:#2f2a1c;--tint-teal:#183330;--tint-blue:#1d2c4a}
+
+/* Soal dan simulasi wajib */
+.scene-nav .btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed;box-shadow:none;transform:none}
+#gateNote{margin:0 auto .15rem;font-size:.82rem;font-weight:700;line-height:1.3;text-align:center;color:var(--c-gold-ink);background:var(--c-gold-50);border-radius:99px;padding:.25rem .8rem}
+#gateNote[hidden]{display:none}
+:root[data-theme="dark"] #gateNote{color:#f3d999;background:#2f2a1c}
+.scene-nav:has(#gateNote:not([hidden])) .screen-dots{display:none}
+
+/* Gambar diperbesar */
+.shot-nav{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-top:.8rem}
+.shot-nav span{font-size:.88rem;font-weight:700;color:var(--c-muted);text-align:center}
+.modal-card.shot-modal img{max-height:calc(90dvh - 12.5rem)!important}
+.shot-nav .btn{flex:none;min-width:0;white-space:nowrap}
+@media(max-width:560px){.shot-nav span{display:none}}
+
+/* Beranda: identitas pengembang di dalam kartu Halo */
+.v3-hello .credits-unit{grid-column:1/-1;display:flex;gap:.6rem;align-items:center;margin:-.6rem 0 0;padding:.55rem 0 0;border:0;border-top:1px solid var(--c-line);border-radius:0;background:none;box-shadow:none;text-align:left}
+.v3-hello .credits-unit img{flex:none;width:28px;height:28px}
+.v3-hello .credits-unit div{min-width:0}
+.v3-hello .credits-unit strong{display:block;font-size:.72rem;line-height:1.3;color:var(--c-head)}
+.v3-hello .credits-unit span{display:inline;margin-right:.35rem;font-size:.68rem;line-height:1.35;color:var(--c-muted)}
+@media(min-width:861px) and (max-height:700px){.v3-hello{padding-block:.7rem}.v3-hello .disc{width:6.5rem;height:6.5rem}.v3-hello figcaption{display:none}.v3-hello h1{margin:.2rem 0;font-size:1.45rem}.v3-hello p{margin:.2rem 0}.v3-hello .credits-unit{margin-top:-1rem;padding-top:.35rem}.v3-hello .credits-unit strong{display:none}.v3-hello .credits-unit img{width:22px;height:22px}}
+
+/* Layar pengantar yang tadinya kosong: isi diperbesar dan diberi warna */
+.stage :is(.term-card,.info-card):nth-child(4n+1){--t:#4f46e5;--tb:var(--tint-indigo)}
+.stage :is(.term-card,.info-card):nth-child(4n+2){--t:#c98a0c;--tb:var(--tint-gold)}
+.stage :is(.term-card,.info-card):nth-child(4n+3){--t:#0f8f7f;--tb:var(--tint-teal)}
+.stage :is(.term-card,.info-card):nth-child(4n){--t:#2563c9;--tb:var(--tint-blue)}
+@media(min-width:861px) and (min-height:561px){
+ .stage .ov{min-height:min(58vh,34rem);padding:2.25rem 3rem;gap:2.5rem;border-color:var(--c-primary-100);background:linear-gradient(135deg,var(--tint-indigo),var(--c-surface) 55%,var(--tint-gold))}
+ .stage .ov-lead{font-size:clamp(1.5rem,3.7vh,2.1rem);line-height:1.35}
+ .stage .ov-k{font-size:clamp(1.05rem,2.4vh,1.3rem)}
+ .stage .ov-list{gap:clamp(.7rem,1.8vh,1.2rem);font-size:clamp(1.1rem,2.6vh,1.35rem)}
+ .stage .ov-list li{align-items:center}
+ .stage .ov-list li span{width:2.1rem;height:2.1rem;background:var(--c-primary);color:#fff}
+ .stage .ov-guide img{width:min(30vh,17rem);height:min(30vh,17rem);border:5px solid var(--c-surface);box-shadow:var(--sh-md)}
+ .stage .ov-guide figcaption{font-size:1.02rem;max-width:19rem}
+
+ .stage .term-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(min(23vh,13rem),auto);gap:1.1rem}
+ .stage .term-card{display:flex;flex-direction:column;justify-content:center;padding:1.1rem 1.75rem;border:0;border-left:8px solid var(--t);background:var(--tb)}
+ .stage .term-card strong{font-size:clamp(1.35rem,3.2vh,1.8rem);color:var(--c-head)}
+ .stage .term-card span{font-size:clamp(1.05rem,2.3vh,1.2rem)}
+ .stage .term-card p{font-size:clamp(1.08rem,2.4vh,1.25rem);line-height:1.5;color:var(--c-ink)}
+ .stage .term-hint{font-size:.98rem}
+
+ .stage .info-grid{gap:1.4rem}
+ .stage .info-card{display:flex;flex-direction:column;justify-content:center;min-height:min(50vh,28rem);padding:2rem;border:0;border-top:8px solid var(--t);background:var(--tb)}
+ .stage .info-card b{width:4rem;height:4rem;font-size:1.6rem;border-radius:20px;background:var(--t);margin-bottom:1.4rem}
+ .stage .info-card strong{font-size:clamp(1.35rem,3.2vh,1.75rem);margin-bottom:.7rem}
+ .stage .info-card p{font-size:clamp(1.08rem,2.5vh,1.3rem);line-height:1.55;color:var(--c-ink)}
+}
+
+/* Contoh slide berilustrasi: warna tetap terang seperti slide asli */
+.ex-slide{margin:0;color-scheme:light}
+.ex-tag{margin-bottom:.4rem;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--c-muted)}
+.ex-page{display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--c-line);border-radius:18px;background:#fffdf6;color:#1f2240;box-shadow:var(--sh-md)}
+.ex-head{display:flex;justify-content:space-between;gap:.75rem;padding:.5rem 1rem;font-size:.78rem;font-weight:700;color:#fff;background:linear-gradient(90deg,#0b6b63,#11857a)}
+.ex-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.9rem;align-items:center;padding:.9rem 1rem}
+.ex-title{font-size:1.35rem;font-weight:800;line-height:1.2;color:#0b5f59}
+.ex-body ul{margin:.55rem 0 0;padding-left:1.1rem;font-size:.9rem;line-height:1.5}
+.ex-art{display:block;width:100%;height:auto;max-height:13rem}
+.ex-nav{display:flex;justify-content:center;gap:.5rem;padding:.6rem;background:#e8f5f1;border-top:1px dashed #a9d3c8}
+.ex-nav button{min-height:2.4rem;padding:.35rem 1.2rem;border:1.5px solid #0b6b63;border-radius:99px;background:#fff;color:#0b5f59;font-weight:800}
+.ex-nav button[aria-pressed="true"]{background:#0b6b63;color:#fff}
+.ex-note{margin:.6rem 0 0;font-size:.85rem;color:var(--c-muted)}
+@media(max-width:560px){.ex-body{grid-template-columns:1fr}.ex-art{max-height:8rem}.ex-body ul{font-size:.82rem}}
+
+/* Penutup: kartu karya besar dan berwarna */
+.cta-karya{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.7fr);gap:2rem;align-items:center;min-height:min(58vh,32rem);padding:2.25rem 3rem;border-radius:28px;color:#fff;background:radial-gradient(70% 90% at 100% 0%,rgba(255,197,61,.35),transparent 60%),linear-gradient(135deg,#3446c4,#6a37c9);box-shadow:var(--sh-lg)}
+.cta-karya .ck-k{display:inline-block;margin-bottom:.8rem;padding:.3rem .85rem;border-radius:99px;font-size:.8rem;font-weight:800;color:#3b2a00;background:#ffd666}
+.cta-karya h2{margin:0 0 .6rem;font-size:clamp(1.8rem,5vh,2.7rem);color:#fff!important}
+.cta-karya p{margin:0;max-width:36rem;font-size:clamp(1.05rem,2.4vh,1.25rem);line-height:1.55;color:#fff}
+.cta-karya .ck-steps{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.3rem 0 1.5rem;padding:0;list-style:none}
+.cta-karya .ck-steps li{display:flex;align-items:center;gap:.55rem;padding:.55rem .95rem .55rem .6rem;border-radius:14px;font-weight:700;background:rgba(255,255,255,.16)}
+.cta-karya .ck-steps b{display:grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:9px;color:#3446c4;background:#fff}
+.cta-karya .btn{min-height:3.1rem;padding-inline:1.5rem;font-size:1.05rem;background:#fff;border-color:#fff;color:#2f2a8f}
+.cta-karya .btn.outline{background:transparent;color:#fff;border-color:rgba(255,255,255,.75)}
+.cta-karya .btn.outline:hover{background:rgba(255,255,255,.14)}
+.cta-karya img{justify-self:center;width:100%;max-height:min(40vh,21rem);object-fit:contain}
+@media(max-width:860px),(max-height:560px){.cta-karya{grid-template-columns:1fr;min-height:0;gap:0;padding:1.25rem}.cta-karya img{display:none}.cta-karya h2{font-size:1.5rem}.cta-karya p{font-size:.98rem}.cta-karya .ck-steps{margin:.9rem 0 1rem}}
+
 </style>
 
 </head>
@@ -1963,7 +2047,7 @@ function chunkTall(u,limit){if(u.classList.contains('page-head')||outerH(u)<=lim
   const rows=[];[...u.children].forEach(ch=>{const r=rows.find(x=>Math.abs(x.top-ch.offsetTop)<4);if(r)r.items.push(ch);else rows.push({top:ch.offsetTop,items:[ch]})});
   if(rows.length>1){const gap=parseFloat(getComputedStyle(u).rowGap)||0;const groups=[];let cur=[],h=0;rows.forEach(r=>{const rh=Math.max(...r.items.map(outerH))+gap;if(cur.length&&h+rh>limit){groups.push(cur);cur=[];h=0}cur.push(...r.items);h+=rh});if(cur.length)groups.push(cur);
    if(groups.length>1){groups.forEach((g,gi)=>{const c=u.cloneNode(false);if(gi>0)c.removeAttribute('id');g.forEach(x=>c.append(x));u.before(c)});u.remove();return}}}
- const NOSPLIT='.stage,.shot-card,.tutorial,.vthumb,.sim-wrap,.sim-screen,.cp-frame,.quiz-panel,.home-hero';if(!flow(u)||u.matches(NOSPLIT))return;
+ const NOSPLIT='.stage,.shot-card,.tutorial,.vthumb,.sim-wrap,.sim-screen,.cp-frame,.quiz-panel,.home-hero,.v3-hello,.cta-karya';if(!flow(u)||u.matches(NOSPLIT))return;
  const path=[u];let t=u;while(t.children.length===1&&t.firstElementChild.matches(CHUNKABLE)&&flow(t.firstElementChild)&&!t.firstElementChild.matches(NOSPLIT)){t=t.firstElementChild;path.push(t)}
  const kids=[...t.children];if(kids.length<2)return;const over=outerH(u)-t.clientHeight+12,room=Math.max(limit-over,120);
  const groups=[];let cur=[],h=0;kids.forEach(k=>{const kh=outerH(k);if(cur.length&&h+kh>room){groups.push(cur);cur=[];h=0}cur.push(k);h+=kh});if(cur.length)groups.push(cur);if(groups.length<2)return;
@@ -2155,7 +2239,7 @@ function scene9(){return `${head(9,'point')}${platform(9)}<div class="split"><se
 function practiceScene(no,title,details,guideKey,moduleId,targets){return `${head(no,'think')}${platform(no)}<div class="grid-2"><section class="card"><div class="pill-icon" aria-hidden="true">✍</div><h2 class="ct">${title}</h2><p>${details}</p><div class="callout">Buka Lumi di perangkat Anda dan terapkan langkahnya pada project yang sama. Simpan project sebelum melanjutkan.</div><div class="btn-row" style="margin-top:1.25rem"><button class="btn outline" data-action="modal-guide" data-value="${guideKey}">${ic('list')} Lihat Langkah-Langkah</button></div></section><section class="card"><h2 class="ct">Target praktik</h2><ul class="bullets">${targets.map(t=>`<li>${safe(t)}</li>`).join('')}</ul>${platDiff(no)}<div class="info-panel" style="margin-top:1rem">Konfirmasi ini bersifat mandiri. Website tidak membuka atau memeriksa file Lumi Anda.</div></section></div>`}
 function scene11(){let stages=[['Pembuka','Menampilkan judul dan tombol Mulai.'],['Menu Utama','Memberikan akses ke bagian presentasi.'],['Materi','Menyajikan konten sesuai tujuan belajar.'],['Evaluasi','Memberi ruang aktivitas dan pengecekan pemahaman.'],['Penutup','Merangkum pembelajaran dan mengakhiri media.']];let i=Number(state.selected||0);if(!stages[i])i=0;return `${head(11,'calm')}<section class="card"><h2 class="ct">Struktur dasar Course Presentation</h2><div class="diagram" role="group" aria-label="Lima bagian presentasi">${stages.map((s,n)=>`<button class="diagram-box" aria-pressed="${i===n}" data-action="select" data-value="${n}">${n+1}. ${s[0]}</button>${n<4?'<span class="diagram-arrow" aria-hidden="true">→</span>':''}`).join('')}</div><div class="info-panel" aria-live="polite"><strong>${stages[i][0]}:</strong> ${stages[i][1]}</div><p class="note">Pilih setiap kotak untuk melihat fungsinya.</p></section>`}
 function scene15(){return checklistScene(15,checkpoints[15],'Lanjut ke Materi 4: Navigasi')}
-function scene16(){let nav=[['Home','Kembali ke menu utama.'],['Next','Berpindah ke halaman berikutnya.'],['Back','Berpindah ke halaman sebelumnya.'],['Materi','Membuka halaman materi yang dituju.'],['Evaluasi','Menuju halaman evaluasi.']];let i=Number(state.selected||0);if(!nav[i])i=0;return `${head(16,'calm')}<div class="grid-2"><section class="card"><h2 class="ct">Kenali fungsi setiap tombol</h2><div class="navigator" role="group" aria-label="Jenis tombol">${nav.map((x,n)=>`<button aria-pressed="${i===n}" class="${i===n?'selected':''}" data-action="select" data-value="${n}">${x[0]}</button>`).join('')}</div><div class="info-panel" style="margin-top:1.25rem" aria-live="polite"><strong>${nav[i][0]}:</strong> ${nav[i][1]}</div></section><section class="card"><div class="mini-slide" style="min-height:14rem"><span class="kicker">Contoh slide</span><h2 class="ct">Materi Pembelajaran</h2><p>Tombol navigasi biasanya ditaruh di bagian bawah slide.</p><div class="mini-controls">${['Home','Back','Next'].map(b=>`<button class="btn soft small" data-action="select" data-value="${['Home','Next','Back'].indexOf(b)}">${b}</button>`).join('')}</div></div></section></div>`}
+function scene16(){let nav=[['Home','Kembali ke menu utama.'],['Next','Berpindah ke halaman berikutnya.'],['Back','Berpindah ke halaman sebelumnya.'],['Materi','Membuka halaman materi yang dituju.'],['Evaluasi','Menuju halaman evaluasi.']];let i=Number(state.selected||0);if(!nav[i])i=0;return `${head(16,'calm')}<div class="grid-2"><section class="card"><h2 class="ct">Kenali fungsi setiap tombol</h2><div class="navigator" role="group" aria-label="Jenis tombol">${nav.map((x,n)=>`<button aria-pressed="${i===n}" class="${i===n?'selected':''}" data-action="select" data-value="${n}">${x[0]}</button>`).join('')}</div><div class="info-panel" style="margin-top:1.25rem" aria-live="polite"><strong>${nav[i][0]}:</strong> ${nav[i][1]}</div></section><section class="card">${exSlide(i)}</section></div>`}
 function scene20(){let checked=state.checks[20]||[],all=checked.length===5;return `${head(20,'think')}${platSame()}<div class="grid-2"><section class="card"><h2 class="ct">Uji navigasi pada project Anda</h2><p>Buka Preview, lalu klik setiap tombol berikut. Centang bila tombol menuju slide yang benar.</p>${checklistBlock(20,checkpoints[20])}<div class="btn-row" style="margin-top:1rem"><button class="btn outline" data-action="modal-guide" data-value="navTest">${ic('list')} Lihat Langkah-Langkah</button></div></section><section class="card"><div class="pill-icon" aria-hidden="true">↗</div><h2 class="ct">Arah navigasi perlu benar</h2><div class="info-panel">Bila tombol menuju slide yang salah, buka pengaturan tombol dan perbaiki <strong>Slide number</strong>. Nomor slide bisa bergeser bila urutan slide diubah.</div></section></div>`}
 function scene21(){const data=[['Multiple Choice','Memilih satu jawaban yang paling tepat.','◉'],['True/False','Menilai sebuah pernyataan sebagai benar atau salah.','✓'],['Fill in the Blanks','Melengkapi bagian kosong pada kalimat.','▤']];return `${head(21,'calm')}<div class="grid-3">${data.map((d,i)=>`<button class="course-card" data-action="element" data-value="${['choice','truefalse','blanks'][i]}" data-next="22"><span class="mod-icon" aria-hidden="true" style="font-size:1.5rem">${d[2]}</span><span class="course-title">${d[0]}</span><span class="desc">${d[1]}</span><span class="course-cta">Lihat tutorial →</span></button>`).join('')}</div>`}
 const ELEM=[['choice','Multiple Choice'],['truefalse','True/False'],['blanks','Fill in the Blanks']];
@@ -2595,7 +2679,7 @@ function cpHTML(){const ex=cpCur(),i=cp.slide,n=CP_TITLES.length;
  </div>
  <p class="note">Tiruan tampilan Course Presentation di Lumi untuk contoh. Hasil asli di Lumi dapat sedikit berbeda.</p>`}
  <details class="ex-recipe"><summary>🛠 Resep membuat presentasi ini di Lumi (8 slide)</summary><table><thead><tr><th>Slide</th><th>Isi</th><th>Elemen Lumi dan pengaturannya</th></tr></thead><tbody>${cpRecipe(ex).map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td><td>${safe(r[2])}</td></tr>`).join('')}</tbody></table></details>
- <div class="btn-row" style="margin-top:14px"><a class="btn h5p-dl" href="h5p/${ex.id}.h5p" download="${ex.id}-course-presentation.h5p">⬇ Unduh file .h5p</a><button class="btn soft" data-action="cp-dl">⬇ Unduh resep (.txt)</button><button class="btn soft" data-go="8" data-tab="coba">${ic('pointer')} Latihan membuat project</button></div>`}
+ <div class="btn-row" style="margin-top:14px"><a class="btn h5p-dl" href="h5p/${ex.id}.h5p" download="${ex.id}-course-presentation.h5p">⬇ Unduh file .h5p</a><button class="btn soft" data-action="cp-dl">⬇ Unduh file (.txt)</button><button class="btn soft" data-go="8" data-tab="coba">${ic('pointer')} Latihan membuat project</button></div>`}
 function openExamples(){reopenExample=openExamples;modal('Contoh per Mata Pelajaran',`<p>Empat contoh Course Presentation untuk SD, seperti hasil buatan Lumi. Coba presentasinya, lalu ikuti resepnya untuk membuat sendiri.</p><div id="exBox">${cpHTML()}</div>`);document.querySelector('#modal .modal-card').classList.add('wide');h5pMount()}
 function cpRender(){const b=$('exBox');if(b)b.innerHTML=cpHTML();h5pMount()}
 /* Contoh H5P asli: file .h5p dibuat dari data MAPEL, diputar dengan h5p-standalone (folder h5p/) */
@@ -2652,7 +2736,7 @@ function decorateScene(){
 
 function render(){updateGlobal();if(!state.profile){renderDaftar();return}if(state.view==='test'){renderTest();return}let no=state.scene,body='';
  switch(no){
- case 1:body=scene1()+creditsBlock();break;case 2:body=scene2();break;case 3:body=scene3();break;case 4:body=scene4();break;case 5:body=scene5();break;case 6:body=scene6();break;case 7:body=scene7();break;
+ case 1:body=scene1();break;case 2:body=scene2();break;case 3:body=scene3();break;case 4:body=scene4();break;case 5:body=scene5();break;case 6:body=scene6();break;case 7:body=scene7();break;
  case 8:body=tutorialPage(8,'project',['Project dibuat di Lumi '+platName()+'.','Jenis konten yang dipilih adalah Course Presentation.','Project tersimpan dengan judul yang jelas.']);break;
  case 9:body=scene9();break;
  case 10:body=practiceScene(10,'Sekarang praktikkan sendiri','Buat satu project baru menggunakan jenis konten Course Presentation.','project',2,['Project dibuat pada Lumi '+platName()+'.','Jenis konten yang dipilih adalah Course Presentation.',state.platform==='desktop'?'File .h5p tersimpan di folder yang mudah ditemukan.':'Project terlihat di daftar My content pada akun Anda.']);break;
@@ -2787,7 +2871,7 @@ scene22=function(){const keyName=state.element||'choice';const name=(ELEM.find(x
 
 /* ---------- Beranda kelas ---------- */
 scene1=function(){const lt=state.lastLearn,started=lt>=6,lm=moduleOf(lt);const nm=lm&&!completed(lm.id)?lm:modules.find(m=>!completed(m.id));const nx=!nm?25:nm===lm?lt:modTarget(nm);
- return `<div class="v3-hello"><div><span class="v3-pill">${ic('clock')} 6 JP · sekitar 4,5 jam</span><h1 tabindex="-1">${started?'Selamat datang kembali,':'Halo,'}<br><em>${safe(certName())}</em></h1><p>${nm?`${started?'Lanjutkan':'Mulai'} Materi ${nm.id}, ${safe(nm.name)}. Kemajuan tersimpan di perangkat ini.`:'Semua materi selesai. Buat karya Anda di Studio, lalu ambil sertifikat.'}</p><div class="btn-row">${started&&!nm?'<button class="btn" data-action="studio">Buka Studio</button>':`<button class="btn" data-go="${started?nx:2}">${started?`Lanjutkan Materi ${nm.id}`:'Mulai dari Petunjuk'}</button>`}<button class="btn outline" data-go="4">Contoh hasil akhir</button><button class="btn outline" id="welcomeBtn" data-action="welcome">${ic('vol')} Dengarkan sambutan</button></div></div><figure><div class="disc"><img src="${ART.bustCalm}" alt="Pemandu VideaLearn"></div><figcaption>Saya temani sampai media Anda selesai.</figcaption></figure></div>
+ return `<div class="v3-hello"><div><span class="v3-pill">${ic('clock')} 6 JP · sekitar 4,5 jam</span><h1 tabindex="-1">${started?'Selamat datang kembali,':'Halo,'}<br><em>${safe(certName())}</em></h1><p>${nm?`${started?'Lanjutkan':'Mulai'} Materi ${nm.id}, ${safe(nm.name)}. Kemajuan tersimpan di perangkat ini.`:'Semua materi selesai. Buat karya Anda di Studio, lalu ambil sertifikat.'}</p><div class="btn-row">${started&&!nm?'<button class="btn" data-action="studio">Buka Studio</button>':`<button class="btn" data-go="${started?nx:2}">${started?`Lanjutkan Materi ${nm.id}`:'Mulai dari Petunjuk'}</button>`}<button class="btn outline" data-go="4" data-home>Contoh hasil akhir</button><button class="btn outline" id="welcomeBtn" data-action="welcome">${ic('vol')} Dengarkan sambutan</button></div></div><figure><div class="disc"><img src="${ART.bustCalm}" alt="Pemandu VideaLearn"></div><figcaption>Saya temani sampai media Anda selesai.</figcaption></figure>${creditsBlock()}</div>
  ${modTiles()}`};
 
 /* ---------- Transisi antarlayar ---------- */
@@ -2861,7 +2945,7 @@ function lessonHeadSync(i){const us=pageUnits(),g=PAGE.groups[i]||[],u=g.map(k=>
 function markRead(){const n=state.scene;if(state.view==='test'||!LESSON[n]||!$('workspace').querySelector('.lesson-head'))return;const m=moduleOf(n),total=PAGE.groups.length;
  state.seen=state.seen||{};state.seenTotal=state.seenTotal||{};state.at=state.at||{};const a=state.seen[n]=state.seen[n]||[];
  if(!a.includes(state.screen))a.push(state.screen);state.seenTotal[n]=total;state.at[n]=state.screen;
- if(!completed(m.id)&&a.filter(i=>i<total).length>=total){finish(m.id);notify(`Materi ${m.id} selesai.`)}else persist()}
+ if(!completed(m.id)&&!openTask(pageUnits())&&a.filter(i=>i<total).length>=total){finish(m.id);notify(`Materi ${m.id} selesai.`)}else persist()}
 function lessonChrome(stage){const n=state.scene;if(state.view==='test')return;const i=state.screen,total=PAGE.groups.length,pos=ORDER.indexOf(n),nx=$('navNext'),next=nextScene(n);
  if(pos>=0)$('globalProgress').style.width=((pos+(i+1)/total)/ORDER.length*100)+'%';
  if(i===total-1&&next){const m=moduleOf(next),lbl=m?`Lanjut ke Materi ${m.id}`:next===27?'Lanjut ke Penutup':'Lanjut';nx.innerHTML=`${lbl.replace(/^Lanjut ke /,'<span class="nav-l">Lanjut ke </span>')} →`;nx.setAttribute('aria-label',lbl)}
@@ -2941,7 +3025,7 @@ document.querySelector('.sidebar > .side-link[data-go="1"]').insertAdjacentHTML(
 document.body.classList.remove('side-collapsed');syncSideToggle();
 document.addEventListener('click',e=>{
  if(e.target.closest('[data-action="landing"]')){openLanding();return}
- const z=e.target.closest('[data-action="zoom-shot"]');if(z){modal(z.dataset.title,`<img src="langkah/${z.dataset.value}" alt="Tampilan Lumi: ${safe(z.dataset.title)}">`);document.querySelector('#modal .modal-card').classList.add('wide','shot-modal')}});
+ const z=e.target.closest('[data-action="zoom-shot"]');if(z)openShot(z)});
 document.addEventListener('keydown',e=>{if(landingEl||$('opening')||!state.profile||e.ctrlKey||e.altKey||e.metaKey)return;if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
  if(!$('modal').classList.contains('hidden')||$('sidebar').classList.contains('open')||e.target.closest?.('input,textarea,select,video,[role=tab],[role=group]'))return;
  const b=$(e.key==='ArrowRight'?'navNext':'navPrev');if(b&&b.offsetParent&&getComputedStyle(b.parentElement).visibility!=='hidden'){e.preventDefault();b.click()}});
@@ -3019,6 +3103,65 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-action]');
  else if(a==='data-info')openData();
  else if(a==='tb-font')cycleFont();
  else if(a==='tb-sound')$('soundBtn').click()});
+/* ===== Revisi uji coba (30 Nov 2026): tugas wajib, perbesar bisa lanjut, kembali ke Beranda, contoh slide =====
+   Digabung build.py setelah extras.js. */
+
+/* ---------- Soal dan simulasi wajib dikerjakan sebelum Lanjut ---------- */
+const GATE_TEXT={quiz:'Jawab soal ini dulu untuk lanjut.',sim:'Selesaikan simulasi dulu untuk lanjut.'};
+/* Tugas yang belum beres pada sekumpulan layar: 'sim', 'quiz', atau kosong. Jawaban salah tetap dihitung sudah dijawab. */
+function openTask(units){
+ if(!state.simDone[state.scene]&&units.some(u=>u.matches('[data-sim]')||u.querySelector('[data-sim]')))return 'sim';
+ return units.some(u=>[...u.querySelectorAll('[data-quiz]')].some(b=>state.quiz[b.dataset.quiz]===undefined))?'quiz':''}
+const screenTask=()=>openTask(pageUnits().filter(u=>!u.hidden));
+function gateSync(){const nx=$('navNext');if(!nx)return;const task=screenTask();
+ if(!$('gateNote'))nx.closest('.scene-nav').querySelector('.nav-mid').insertAdjacentHTML('afterbegin','<p id="gateNote" role="status" hidden></p>');
+ const note=$('gateNote');note.hidden=!task;note.textContent=task?GATE_TEXT[task]:'';
+ if(task){nx.setAttribute('aria-disabled','true');nx.setAttribute('aria-describedby','gateNote')}
+ else{nx.removeAttribute('aria-disabled');nx.removeAttribute('aria-describedby')}}
+
+/* ---------- Dari "Contoh hasil akhir", Kembali menuju Beranda ---------- */
+let homeReturn=false;
+const fromHome=()=>homeReturn&&state.scene===4&&state.screen===0;
+document.addEventListener('click',e=>{
+ if(e.target.closest?.('[data-home]'))homeReturn=true;
+ const nx=e.target.closest?.('#navNext');
+ if(nx&&nx.getAttribute('aria-disabled')==='true'){e.preventDefault();e.stopImmediatePropagation();notify(GATE_TEXT[screenTask()]||GATE_TEXT.quiz);return}
+ if(e.target.closest?.('#navPrev')&&fromHome()){e.preventDefault();e.stopImmediatePropagation();goto(1)}},true);
+const gotoRevisi=goto;
+goto=function(n,opts){if(Number(n)!==4)homeReturn=false;gotoRevisi(n,opts)};
+
+const showScreenRevisi=showScreen;
+showScreen=function(i,moved){showScreenRevisi(i,moved);gateSync();if(fromHome())$('navPrev').setAttribute('aria-label','Kembali ke Beranda');tighten()};
+const renderSimRevisi=renderSim;
+renderSim=function(sim){renderSimRevisi(sim);gateSync();markRead();tighten()};
+
+/* ---------- Gambar diperbesar: bisa pindah langkah tanpa menutupnya ---------- */
+function openShot(z){const title=z.dataset.title;
+ modal(title,`<img src="langkah/${z.dataset.value}" alt="Tampilan Lumi: ${safe(title)}"><div class="shot-nav"><button type="button" class="btn outline" data-shot="prev">← Kembali</button><span>${safe($('screenPos').textContent)}</span><button type="button" class="btn" data-shot="next">Lanjut →</button></div>`);
+ document.querySelector('#modal .modal-card').classList.add('wide','shot-modal')}
+/* Layar di belakang ikut berpindah; jendela tertutup bila layar tujuan bukan gambar langkah */
+function shotStep(dir){const b=$(dir==='next'?'navNext':'navPrev');if(!b)return;b.click();
+ const z=pageUnits().filter(u=>!u.hidden).map(u=>u.querySelector('.shot-zoom')).find(Boolean);
+ if(z){openShot(z);document.querySelector(`#modalBody [data-shot="${dir}"]`).focus()}
+ else{hideModal(true);$('workspace').querySelector('h1')?.focus({preventScroll:true})}}
+document.addEventListener('click',e=>{const b=e.target.closest?.('[data-shot]');if(b)shotStep(b.dataset.shot)});
+document.addEventListener('keydown',e=>{if(e.ctrlKey||e.altKey||e.metaKey||$('modal').classList.contains('hidden')||!document.querySelector('#modalBody [data-shot]'))return;
+ const dir=e.key==='ArrowRight'?'next':e.key==='ArrowLeft'?'prev':'';if(dir){e.preventDefault();shotStep(dir)}});
+
+/* ---------- Contoh slide berilustrasi (Materi 4) ---------- */
+const EX_ART=`<svg class="ex-art" viewBox="0 0 240 160" role="img" aria-label="Ilustrasi rumah dengan panel surya, kincir angin, dan matahari">
+<rect width="240" height="160" rx="14" fill="#d9f0ff"/><circle cx="38" cy="36" r="17" fill="#ffc53d"/>
+<g stroke="#ffc53d" stroke-width="4" stroke-linecap="round"><path d="M38 8v-1M38 65v1M10 36H9M67 36h1M18 16l-1-1M58 56l1 1M58 16l1-1M18 56l-1 1"/></g>
+<path d="M0 122q60-24 120-8t120-6v38q0 14-14 14H14Q0 160 0 146Z" fill="#8fd0a0"/>
+<path d="M196 128V62" stroke="#5b6b8c" stroke-width="4" stroke-linecap="round"/><g fill="#fff" stroke="#5b6b8c" stroke-width="2" stroke-linejoin="round"><path d="M196 62l-4-34 8 0Z"/><path d="M196 62l31 16-4 7Z"/><path d="M196 62l-27 20-4-7Z"/></g><circle cx="196" cy="62" r="5" fill="#5b6b8c"/>
+<rect x="66" y="84" width="86" height="52" fill="#fff3da"/><path d="M56 88 109 48l53 40Z" fill="#e8705a"/>
+<path d="M115 60l30 22h-24l-22-17Z" fill="#33508f"/><path d="M110 63l24 18M122 62l15 11" stroke="#9cc0ff" stroke-width="1.5"/>
+<rect x="100" y="106" width="19" height="30" rx="2" fill="#8a5a3c"/><rect x="74" y="98" width="18" height="16" rx="2" fill="#ffd75e"/><rect x="127" y="98" width="18" height="16" rx="2" fill="#9ed2f5"/></svg>`;
+function exSlide(i){const names=['Home','Next','Back'];
+ return `<figure class="ex-slide"><figcaption class="ex-tag">Contoh slide</figcaption><div class="ex-page"><div class="ex-head"><span>IPAS Kelas 4 · Hemat Energi</span><span>Slide 3</span></div>
+ <div class="ex-body"><div><div class="ex-title">Hemat Energi di Rumah</div><ul><li>Matikan lampu saat ruangan terang.</li><li>Cabut pengisi daya yang tidak dipakai.</li></ul></div>${EX_ART}</div>
+ <div class="ex-nav" role="group" aria-label="Tombol navigasi contoh">${['Home','Back','Next'].map(b=>{const v=names.indexOf(b);return `<button type="button" aria-pressed="${i===v}" data-action="select" data-value="${v}">${b}</button>`}).join('')}</div></div>
+ <p class="ex-note">Tombol navigasi biasanya ditaruh di bagian bawah slide. Coba tekan salah satu.</p></figure>`}
 /* Studio: data karya. Semua operasi menghasilkan Project baru (yang lama tidak diubah),
    sehingga riwayat "Urungkan" cukup menyimpan karya sebelumnya.
    Project {title, slides:[{name,bg,elements:[{type,x,y,w,h,...}]}], triedAt, downloadedAt} */
@@ -3067,10 +3210,25 @@ function clampBox(b) {
   const w = round1(clamp(b.w, 8, 100)), h = round1(clamp(b.h, 6, 100));
   return { x: round1(clamp(b.x, 0, 100 - w)), y: round1(clamp(b.y, 0, 100 - h)), w, h };
 }
+const overlaps = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+/* Tempat kosong terdekat dari posisi bawaan; bila perlu isi dipendekkan. null bila slide sudah penuh. */
+function freeSpot(els, el) {
+  const minH = Math.min(el.h, ['text', 'button'].includes(el.type) ? 10 : 30);
+  const ys = h => Array.from({ length: Math.floor(100 - h) + 1 }, (_, y) => y).concat(el.y).sort((a, b) => Math.abs(a - el.y) - Math.abs(b - el.y));
+  for (let h = el.h; h >= minH; h -= 1) {
+    for (const x of [el.x, 4, 96 - el.w]) {
+      for (const y of ys(h)) {
+        const box = { x, y, w: el.w, h };
+        if (x >= 0 && y + h <= 100 && !els.some(o => overlaps(box, o))) return box;
+      }
+    }
+  }
+  return null;
+}
 function addElement(p, s, type) {
   const els = p.slides[s].elements, step = els.length % 4 * 3;
   const el = JSON.parse(JSON.stringify(Object.assign({ type }, EL_DEFAULT[type])));
-  Object.assign(el, clampBox({ x: el.x + step, y: el.y + step, w: el.w, h: el.h }));
+  Object.assign(el, clampBox(freeSpot(els, el) || { x: el.x + step, y: el.y + step, w: el.w, h: el.h }));
   return { project: patchSlide(p, s, { elements: [...els, el] }), index: els.length };
 }
 function patchElement(p, s, k, changes) {
@@ -3570,11 +3728,18 @@ function studioClose() {
   if (!ST.el) return;
   closeGuide(true); closePreview(); studioFlush(); ST.el.remove(); ST.el = null; $('app').inert = false; document.title = ST.title; updateGlobal();
 }
+/* Tombol Kembali di Studio menuju layar "Karya Anda" di Penutup */
+function studioBack() {
+  studioClose(); if (!state.profile) return;
+  goto(27);
+  const units = pageUnits(), k = PAGE.groups.findIndex(g => g.some(i => units[i] && (units[i].matches('.cta-karya') || units[i].querySelector('.cta-karya'))));
+  if (k >= 0) showScreen(k, true);
+}
 function studioStart() {
   ST.el.innerHTML = `<div class="st-start"><img src="${ART.bustCalm}" alt=""><h1 tabindex="-1">Buat karya Anda di Studio</h1>
   <p>Susun presentasi interaktif sendiri, coba sebagai siswa, lalu unduh sebagai berkas .h5p yang bisa dibuka di Lumi.</p>
   <div class="btn-row"><button type="button" class="btn" data-st="new" data-kind="kerangka">Pakai kerangka 5 slide</button><button type="button" class="btn outline" data-st="new" data-kind="kosong">Mulai dari papan kosong</button></div>
-  <button type="button" class="link-btn" data-st="close">Kembali ke materi</button></div>`;
+  <button type="button" class="link-btn" data-st="close">Kembali ke Penutup</button></div>`;
   ST.el.querySelector('h1').focus({ preventScroll: true });
 }
 function studioShell() {
@@ -3740,7 +3905,7 @@ async function studioDownload(force) {
 
 /* ---------- Aksi ---------- */
 const STUDIO_ACTIONS = {
-  close: studioClose,
+  close: studioBack,
   new: b => { ST.p = newProject(b.dataset.kind); ST.s = 0; ST.k = -1; ST.history = []; ST.lastKey = null; studioShell(); scheduleSave(); if (guideFirst('tour')) showGuide(TOUR); else $('stTitle').focus(); },
   slide: b => showSlide(Number(b.dataset.i)),
   'slide-add': () => slideOp(addSlide(ST.p, ST.s), ST.s + 1),
@@ -3811,7 +3976,9 @@ async function studioCert() {
   state.work = Object.assign({}, state.workDraft, { sentAt: new Date().toISOString() }); persist(); openCert();
 }
 function studioCta() {
-  return `<section class="card"><div class="part-head"><span class="pill-icon" aria-hidden="true">${ic('grid')}</span><h2>Karya Anda</h2></div><p>${state.work ? 'Karya Anda sudah tercatat. Sertifikat bisa dibuka kapan saja.' : 'Susun presentasi Anda di Studio, coba sebagai siswa, lalu unduh. Sertifikat diberikan dari karya itu.'}</p><div class="btn-row"><button type="button" class="btn" data-action="studio">Buka Studio</button><button type="button" class="btn outline" data-action="cert">${ic('award')} Sertifikat</button></div></section>`;
+  return `<section class="cta-karya solo-part"><div><span class="ck-k">Langkah terakhir</span><h2>Karya Anda</h2><p>${state.work ? 'Karya Anda sudah tercatat. Sertifikat bisa dibuka kapan saja.' : 'Susun presentasi Anda di Studio, coba sebagai siswa, lalu unduh. Sertifikat diberikan dari karya itu.'}</p>
+  <ol class="ck-steps"><li><b aria-hidden="true">1</b>Susun di Studio</li><li><b aria-hidden="true">2</b>Coba sebagai siswa</li><li><b aria-hidden="true">3</b>Unduh .h5p</li></ol>
+  <div class="btn-row"><button type="button" class="btn" data-action="studio">Buka Studio</button><button type="button" class="btn outline" data-action="cert">${ic('award')} Sertifikat</button></div></div><img src="${ART.done}" alt=""></section>`;
 }
 
 document.querySelector('.sidebar [data-action="cert"]').insertAdjacentHTML('beforebegin', `<button type="button" class="side-link" data-action="studio">${ic('grid')}Studio karya</button>`);
