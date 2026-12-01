@@ -1799,6 +1799,69 @@ html[style*="font-size: 130%"] .st-body{grid-template-columns:9.5rem minmax(0,1f
 .cta-karya img{justify-self:center;width:100%;max-height:min(40vh,21rem);object-fit:contain}
 @media(max-width:860px),(max-height:560px){.cta-karya{grid-template-columns:1fr;min-height:0;gap:0;padding:1.25rem}.cta-karya img{display:none}.cta-karya h2{font-size:1.5rem}.cta-karya p{font-size:.98rem}.cta-karya .ck-steps{margin:.9rem 0 1rem}}
 
+/* Praktik di Lumi, Struktur presentasi, dan Fungsi tombol: diisi penuh di laptop */
+.practice .pr-guide{display:none}
+@media(min-width:861px) and (min-height:561px){
+ .stage .card.practice{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,.6fr);align-content:center;column-gap:2.5rem;min-height:min(58vh,34rem);padding:2.25rem 3rem;border-color:var(--c-primary-100);background:linear-gradient(135deg,var(--tint-indigo),var(--c-surface) 55%,var(--tint-gold))}
+ .stage .practice>*{grid-column:1}
+ .stage .practice .pr-guide{display:block;grid-column:2;grid-row:1/span 2;align-self:center;justify-self:center;width:100%;height:auto;max-height:min(42vh,22rem);object-fit:contain}
+ .stage .practice h2{font-size:clamp(1.5rem,3.7vh,2.1rem)}
+ .stage .practice p{font-size:clamp(1.15rem,2.7vh,1.35rem)}
+ .stage .practice .bullets{display:grid;gap:.8rem;margin:1rem 0 .6rem;padding:0;list-style:none}
+ .stage .practice .bullets li{margin:0;padding:.85rem 1.15rem;border-left:8px solid var(--t,#4f46e5);border-radius:14px;font-size:clamp(1.1rem,2.6vh,1.3rem);line-height:1.45;color:var(--c-ink);background:var(--c-surface)}
+ .stage .practice .bullets li::before{content:none}
+ .stage .practice .bullets li:nth-child(3n+2){--t:#c98a0c}
+ .stage .practice .bullets li:nth-child(3n){--t:#0f8f7f}
+ .stage .practice .help-btn{justify-self:start}
+
+ .stage .card:has(.diagram){display:flex;flex-direction:column;justify-content:center;gap:clamp(.6rem,2vh,1.2rem);min-height:min(58vh,34rem);padding:2.25rem 3rem;border-color:var(--c-primary-100);background:linear-gradient(135deg,var(--tint-indigo),var(--c-surface) 55%,var(--tint-teal))}
+ .stage .card:has(.diagram) h2{font-size:clamp(1.5rem,3.7vh,2.1rem);text-align:center}
+ .stage .diagram{flex-wrap:nowrap;align-items:stretch;gap:.7rem}
+ .stage .diagram-arrow{align-self:center;font-size:1.4rem}
+ .stage .diagram-box:nth-of-type(1){--t:#4f46e5;--tb:var(--tint-indigo)}
+ .stage .diagram-box:nth-of-type(2){--t:#8a5b00;--tb:var(--tint-gold)}
+ .stage .diagram-box:nth-of-type(3){--t:#0b6b63;--tb:var(--tint-teal)}
+ .stage .diagram-box:nth-of-type(4){--t:#2563c9;--tb:var(--tint-blue)}
+ .stage .diagram-box:nth-of-type(5){--t:#7c3aed;--tb:var(--tint-indigo)}
+ .stage .diagram .diagram-box{flex:1;min-width:0;min-height:min(17vh,10rem);padding:.8rem .6rem;font-size:clamp(1.1rem,2.6vh,1.35rem);line-height:1.35;color:var(--c-head);background:var(--tb);border:2px solid var(--t);border-top-width:10px;border-radius:16px}
+ .stage .diagram .diagram-box[aria-pressed="true"]{color:#fff!important;background:var(--t)!important;border-color:var(--t)!important;box-shadow:var(--sh-md)}
+ .stage .card:has(.diagram) .info-panel{padding:1.4rem 1.75rem;font-size:clamp(1.2rem,2.8vh,1.45rem);text-align:center}
+ .stage .card:has(.diagram) .note{font-size:1rem;text-align:center}
+
+ .stage .grid-2:has(.ex-slide){align-items:stretch;min-height:min(58vh,34rem)}
+ .stage .grid-2:has(.ex-slide)>.card{display:flex;flex-direction:column;justify-content:center}
+ .stage .grid-2:has(.ex-slide)>.card:first-child{border-color:var(--c-primary-100);background:linear-gradient(135deg,var(--tint-indigo),var(--c-surface) 60%,var(--tint-teal))}
+ .stage .grid-2:has(.ex-slide) h2{font-size:clamp(1.4rem,3.4vh,1.9rem)}
+ .stage .grid-2:has(.ex-slide) .navigator{gap:.7rem}
+ .stage .grid-2:has(.ex-slide) .navigator button{min-height:3.4rem;padding:.8rem 1.3rem;font-size:clamp(1.08rem,2.4vh,1.25rem)}
+ .stage .grid-2:has(.ex-slide) .info-panel{padding:1.3rem 1.5rem;font-size:clamp(1.15rem,2.7vh,1.35rem)}
+}
+
+/* Penutup: layar "Pembelajaran selesai" memenuhi jendela */
+.v3-hello .v3-pill.v3-done{color:#0b5f4c;background:#d9f3e8}
+:root[data-theme="dark"] .v3-hello .v3-pill.v3-done{color:#a8e6cf!important;background:#183330!important}
+#modal:has(.tamat-modal){padding:0}
+#modal .modal-card.tamat-modal{display:flex;flex-direction:column;width:100vw;max-width:none;height:100dvh;max-height:none;padding:1.5rem;border:0;border-radius:0!important;color:#fff;background:radial-gradient(60% 70% at 85% 0%,rgba(255,197,61,.35),transparent 60%),linear-gradient(135deg,#3446c4,#6a37c9)!important}
+.tamat-modal .modal-header{position:static;justify-content:center;margin:auto 0 .5rem}
+.tamat-modal .modal-header h2{font-size:clamp(1.8rem,5.5vh,3rem);text-align:center;color:#fff!important}
+.tamat-modal #modalClose{position:absolute;top:1rem;right:1rem;color:#fff;background:rgba(255,255,255,.16);border-color:transparent}
+.tamat-modal #modalBody{width:100%;max-width:44rem;margin:0 auto auto;text-align:center}
+#modal .tamat-modal #modalBody p{margin:.35rem 0;font-size:clamp(1rem,2.4vh,1.2rem);color:#fff}
+#modal .tamat-modal #modalBody .tamat-nama{font-size:clamp(1.25rem,3.2vh,1.7rem)}
+#modal .tamat-modal #modalBody .tamat-note{font-size:.95rem;opacity:.9}
+.tamat-modal img{display:block;margin:0 auto .5rem;max-width:60%;max-height:min(28vh,17rem);object-fit:contain}
+.tamat-modal .tamat-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin:1rem 0;padding:0;list-style:none}
+#modal .tamat-modal .tamat-chips li{padding:.5rem 1rem;border-radius:99px;font-weight:800;color:#fff;background:rgba(255,255,255,.18)}
+.tamat-modal .btn-row{justify-content:center;margin-top:1.1rem}
+.tamat-modal .btn{min-height:3.1rem;padding-inline:1.5rem;color:#2f2a8f;background:#fff;border-color:#fff}
+.tamat-modal .btn.outline{color:#fff;background:transparent;border-color:rgba(255,255,255,.75)}
+.tamat-modal .btn.outline:hover{background:rgba(255,255,255,.14)}
+@media(max-height:660px){.tamat-modal img{display:none}}
+@media(max-width:560px){.tamat-modal .modal-header{padding-top:3rem}}
+/* pemilih ber-id di dalam :is() dipakai agar menang atas aturan warna tombol mode gelap */
+:root[data-theme="dark"] :is(.cta-karya,#modal .tamat-modal) .btn:not(.outline){color:#2f2a8f!important;background:#fff!important;border-color:#fff!important}
+:root[data-theme="dark"] :is(.cta-karya,#modal .tamat-modal) .btn.outline{color:#fff!important;background:transparent!important;border-color:rgba(255,255,255,.75)!important}
+
 /* Tiruan layar Lumi selalu terang, jadi warna tulisannya tidak ikut mode gelap */
 .sim-screen{color-scheme:light;--c-head:#1f2240;--c-ink:#1f2240;--c-muted:#545876;--c-subtle:#656985}
 .sim-screen .ed-empty{color:#6f7a90}
@@ -2540,7 +2603,7 @@ document.addEventListener('input',e=>{if(e.target.id==='workLink'){const v=e.tar
 function openCert(){const n=doneCount();if(n<6){modal('Sertifikat',`<p>Sertifikat dapat diunduh setelah keenam materi selesai dipelajari.</p><div class="info-panel"><strong>${n} dari 6 materi</strong> sudah selesai.</div><div class="btn-row" style="margin-top:16px"><button class="btn" data-go="5">▦ Buka Menu Utama</button></div>`);return}
  /* Sertifikat diberikan dari karya (Studio atau berkas Lumi); kode Tes Sumatif disimpan tetapi tidak dipakai */
  if(!state.work){studioCert();return}
- modal('Sertifikat Penyelesaian',`<p>Sertifikat sudah terisi otomatis dari data pendaftaran dan karya Anda. Periksa pratinjaunya, lalu unduh.</p><p class="cert-who">Atas nama <b>${safe(certName())}</b> · <button class="footer-link" data-action="profile">Ubah profil</button></p><p class="cert-side">Halaman depan</p><canvas id="certCanvas" class="cert-canvas" aria-label="Pratinjau sertifikat halaman depan"></canvas><p class="cert-side">Halaman belakang</p><canvas id="certBack" class="cert-canvas" aria-label="Pratinjau sertifikat halaman belakang"></canvas><div class="btn-row" style="margin-top:14px"><button class="btn" data-action="cert-dl">⬇ Unduh Sertifikat (PDF)</button></div><p class="note">Bila PDF tidak dapat dibuat, sertifikat diunduh sebagai gambar PNG.</p>`);
+ modal('Sertifikat Penyelesaian',`<p>Sertifikat sudah terisi otomatis dari data pendaftaran dan karya Anda. Periksa pratinjaunya, lalu unduh.</p><p class="cert-who">Atas nama <b>${safe(certName())}</b> · <button class="footer-link" data-action="profile">Ubah profil</button></p><p class="cert-side">Halaman depan</p><canvas id="certCanvas" class="cert-canvas" aria-label="Pratinjau sertifikat halaman depan"></canvas><p class="cert-side">Halaman belakang</p><canvas id="certBack" class="cert-canvas" aria-label="Pratinjau sertifikat halaman belakang"></canvas><div class="btn-row" style="margin-top:14px"><button class="btn" data-action="cert-dl">⬇ Unduh Sertifikat (PDF)</button><button class="btn outline" data-action="finish">✓ Tutup pembelajaran</button></div><p class="note">Bila PDF tidak dapat dibuat, sertifikat diunduh sebagai gambar PNG.</p>`);
  const cv=$('certCanvas');drawCert(cv);if(!certArt.complete)certArt.onload=()=>drawCert(cv);if(document.fonts)document.fonts.ready.then(()=>drawCert(cv))}
 async function saveFile(filename,blob,label='Sertifikat'){
  if(window.claude&&typeof window.claude.use==='function'){let d=null;try{d=await window.claude.use('downloads')}catch(e){}
@@ -2811,7 +2874,7 @@ function handleAction(el){let action=el.dataset.action,val=el.dataset.value;
  case 'font-set':fontLevel=Number(val);try{localStorage.setItem(FONT_KEY,String(FONT_LEVELS[fontLevel]))}catch(e){}applyFont();notify('Ukuran huruf '+Math.round(FONT_LEVELS[fontLevel]*100)+'%');break;
  case 'theme-set':state.theme=val;persist();applyTheme();notify('Mode tampilan: '+THEMES.find(x=>x[0]===val)[1]);break;
  case 'search':openSearch();break;
- case 'finish':modal('Terima kasih telah belajar!',`<p>Terima kasih telah mengikuti tutorial pembuatan presentasi interaktif menggunakan Lumi Education.</p><p>Anda dapat kembali ke Menu Materi atau mengulang materi tertentu kapan saja.</p><div class="btn-row"><button class="btn" data-go="5">${ic('grid')} Kembali ke Menu Materi</button><button class="btn outline" data-action="reset">↺ Reset progres latihan</button></div>`);break;
+ case 'finish':finishTraining();break;
  case 'faq':openFaq();break;
  case 'examples':openExamples();break;
  case 'cp-tab':case 'cp-go':case 'cp-pick':case 'cp-check':case 'cp-retry':case 'cp-sol':case 'cp-kw':case 'cp-max':case 'cp-dl':case 'cp-real':cpAction(action,val);break;
@@ -2875,7 +2938,7 @@ scene22=function(){const keyName=state.element||'choice';const name=(ELEM.find(x
 
 /* ---------- Beranda kelas ---------- */
 scene1=function(){const lt=state.lastLearn,started=lt>=6,lm=moduleOf(lt);const nm=lm&&!completed(lm.id)?lm:modules.find(m=>!completed(m.id));const nx=!nm?25:nm===lm?lt:modTarget(nm);
- return `<div class="v3-hello"><div><span class="v3-pill">${ic('clock')} 6 JP · sekitar 4,5 jam</span><h1 tabindex="-1">${started?'Selamat datang kembali,':'Halo,'}<br><em>${safe(certName())}</em></h1><p>${nm?`${started?'Lanjutkan':'Mulai'} Materi ${nm.id}, ${safe(nm.name)}. Kemajuan tersimpan di perangkat ini.`:'Semua materi selesai. Buat karya Anda di Studio, lalu ambil sertifikat.'}</p><div class="btn-row">${started&&!nm?'<button class="btn" data-action="studio">Buka Studio</button>':`<button class="btn" data-go="${started?nx:2}">${started?`Lanjutkan Materi ${nm.id}`:'Mulai dari Petunjuk'}</button>`}<button class="btn outline" data-go="4" data-home>Contoh hasil akhir</button><button class="btn outline" id="welcomeBtn" data-action="welcome">${ic('vol')} Dengarkan sambutan</button></div></div><figure><div class="disc"><img src="${ART.bustCalm}" alt="Pemandu VideaLearn"></div><figcaption>Saya temani sampai media Anda selesai.</figcaption></figure>${creditsBlock()}</div>
+ return `<div class="v3-hello"><div>${state.finishedAt?`<span class="v3-pill v3-done">${ic('check')} Pembelajaran selesai · ${tanggalID(state.finishedAt)}</span>`:`<span class="v3-pill">${ic('clock')} 6 JP · sekitar 4,5 jam</span>`}<h1 tabindex="-1">${started?'Selamat datang kembali,':'Halo,'}<br><em>${safe(certName())}</em></h1><p>${state.finishedAt?'Pembelajaran sudah Anda tutup. Materi dan sertifikat tetap bisa dibuka kapan saja.':nm?`${started?'Lanjutkan':'Mulai'} Materi ${nm.id}, ${safe(nm.name)}. Kemajuan tersimpan di perangkat ini.`:'Semua materi selesai. Buat karya Anda di Studio, lalu ambil sertifikat.'}</p><div class="btn-row">${started&&!nm?'<button class="btn" data-action="studio">Buka Studio</button>':`<button class="btn" data-go="${started?nx:2}">${started?`Lanjutkan Materi ${nm.id}`:'Mulai dari Petunjuk'}</button>`}<button class="btn outline" data-go="4" data-home>Contoh hasil akhir</button><button class="btn outline" id="welcomeBtn" data-action="welcome">${ic('vol')} Dengarkan sambutan</button></div></div><figure><div class="disc"><img src="${ART.bustCalm}" alt="Pemandu VideaLearn"></div><figcaption>Saya temani sampai media Anda selesai.</figcaption></figure>${creditsBlock()}</div>
  ${modTiles()}`};
 
 /* ---------- Transisi antarlayar ---------- */
@@ -2909,7 +2972,7 @@ const infoCards=list=>`<div class="info-grid">${list.map(([t,d],i)=>`<div class=
 function overview(m,points){return `<div class="ov"><div><p class="ov-lead">${safe(m.desc)}</p><p class="ov-k">Di materi ini Anda akan:</p><ul class="ov-list">${points.map(p=>`<li><span>${ic('check')}</span>${safe(p)}</li>`).join('')}</ul></div><figure class="ov-guide"><img src="${ART.bustCalm}" alt="Pemandu VideaLearn"><figcaption>Ikuti tahapnya satu per satu. Cukup tekan Lanjut.</figcaption></figure></div>`}
 function steps(file,from,title){return shotCards(file).replaceAll('<section class="shot-card solo-part">',`<section class="shot-card stage solo-part" data-stage="ikuti" data-from="${from}" data-title="${safe(title)}">`)}
 const topic=(key,from,title)=>stageBox('tonton',from,title,videoWidget(key,title))+steps(VIDEO[key],from,title);
-const practice=(m,from)=>stageBox('coba',from,'Praktik di Lumi Anda',`<section class="card practice"><div class="part-head"><span class="pill-icon" aria-hidden="true">${ic('laptop')}</span><h2>Praktik di Lumi ${platName()}</h2></div><p>Buka project yang sama sejak awal pelatihan, lalu pastikan:</p><ul class="bullets">${TARGETS[m.start]().map(t=>`<li>${safe(t)}</li>`).join('')}</ul></section>`);
+const practice=(m,from)=>stageBox('coba',from,'Praktik di Lumi Anda',`<section class="card practice"><div class="pr-main"><div class="part-head"><span class="pill-icon" aria-hidden="true">${ic('laptop')}</span><h2>Praktik di Lumi ${platName()}</h2></div><p>Buka project yang sama sejak awal pelatihan, lalu pastikan:</p><ul class="bullets">${TARGETS[m.start]().map(t=>`<li>${safe(t)}</li>`).join('')}</ul></div><img class="pr-guide" src="${ART.point}" alt=""></section>`);
 const simScreen=from=>stageBox('coba',from,'Simulasi Lumi','<div data-sim-slot></div>');
 const quiz=(no,from,title)=>stageBox('cek',from,title||'Cek pemahaman',quizBlock(no));
 const intro=(m,from,points)=>stageBox('pahami',from,'Apa yang akan dipelajari',overview(m,points));
@@ -3151,6 +3214,19 @@ function shotStep(dir){const b=$(dir==='next'?'navNext':'navPrev');if(!b)return;
 document.addEventListener('click',e=>{const b=e.target.closest?.('[data-shot]');if(b)shotStep(b.dataset.shot)});
 document.addEventListener('keydown',e=>{if(e.ctrlKey||e.altKey||e.metaKey||$('modal').classList.contains('hidden')||!document.querySelector('#modalBody [data-shot]'))return;
  const dir=e.key==='ArrowRight'?'next':e.key==='ArrowLeft'?'prev':'';if(dir){e.preventDefault();shotStep(dir)}});
+
+/* ---------- Penutup: pembelajaran ditandai selesai setelah enam materi dan sertifikat tersedia ---------- */
+function tanggalID(iso){return new Date(iso).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})}
+function finishTraining(){const done=doneCount();
+ if(done<6||!state.work){modal('Belum bisa ditandai selesai',`<p>Pembelajaran ditandai selesai setelah keenam materi dipelajari dan sertifikat tersedia.</p><ul class="st-issues">${done<6?`<li>${done} dari 6 materi sudah selesai.</li>`:''}${state.work?'':'<li>Sertifikat belum tersedia karena karya Anda belum tercatat.</li>'}</ul><div class="btn-row" style="margin-top:16px">${done<6?'<button type="button" class="btn" data-go="5">Buka Menu Materi</button>':'<button type="button" class="btn" data-action="cert">Sertifikat</button>'}</div>`);return}
+ state.finishedAt=state.finishedAt||new Date().toISOString();persist();
+ modal('Pembelajaran selesai',`<img src="${ART.done}" alt=""><p class="tamat-nama">Selamat, <b>${safe(certName())}</b></p><p>Anda menyelesaikan pelatihan pada ${tanggalID(state.finishedAt)}.</p>
+ <ul class="tamat-chips"><li>${done} dari 6 materi</li><li>Sertifikat tersedia</li><li>6 JP</li></ul><p class="tamat-note">Halaman ini boleh ditutup. Kemajuan dan karya tersimpan di perangkat ini.</p>
+ <div class="btn-row"><button type="button" class="btn" data-tamat="home">Kembali ke Beranda</button><button type="button" class="btn outline" data-action="cert">${ic('award')} Sertifikat</button></div>`);
+ document.querySelector('#modal .modal-card').classList.add('tamat-modal');playSound('finish')}
+const modalRevisi=modal;
+modal=function(title,html){document.querySelector('#modal .modal-card').classList.remove('tamat-modal');modalRevisi(title,html)};
+document.addEventListener('click',e=>{if(e.target.closest?.('[data-tamat="home"]')){hideModal(true);goto(1)}});
 
 /* ---------- Contoh slide berilustrasi (Materi 4) ---------- */
 const EX_ART=`<svg class="ex-art" viewBox="0 0 240 160" role="img" aria-label="Ilustrasi rumah dengan panel surya, kincir angin, dan matahari">
@@ -3982,7 +4058,7 @@ async function studioCert() {
 function studioCta() {
   return `<section class="cta-karya solo-part"><div><span class="ck-k">Langkah terakhir</span><h2>Karya Anda</h2><p>${state.work ? 'Karya Anda sudah tercatat. Sertifikat bisa dibuka kapan saja.' : 'Susun presentasi Anda di Studio, coba sebagai siswa, lalu unduh. Sertifikat diberikan dari karya itu.'}</p>
   <ol class="ck-steps"><li><b aria-hidden="true">1</b>Susun di Studio</li><li><b aria-hidden="true">2</b>Coba sebagai siswa</li><li><b aria-hidden="true">3</b>Unduh .h5p</li></ol>
-  <div class="btn-row"><button type="button" class="btn" data-action="studio">Buka Studio</button><button type="button" class="btn outline" data-action="cert">${ic('award')} Sertifikat</button></div></div><img src="${ART.done}" alt=""></section>`;
+  <div class="btn-row">${state.work ? '<button type="button" class="btn" data-action="finish">✓ Selesai</button>' : ''}<button type="button" class="btn${state.work ? ' outline' : ''}" data-action="studio">Buka Studio</button><button type="button" class="btn outline" data-action="cert">${ic('award')} Sertifikat</button></div></div><img src="${ART.done}" alt=""></section>`;
 }
 
 document.querySelector('.sidebar [data-action="cert"]').insertAdjacentHTML('beforebegin', `<button type="button" class="side-link" data-action="studio">${ic('grid')}Studio karya</button>`);
