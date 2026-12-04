@@ -1919,7 +1919,9 @@ html[style*="font-size: 130%"] .st-body{grid-template-columns:9.5rem minmax(0,1f
 .bridge-ic{display:grid;place-items:center;width:4.2rem;height:4.2rem;border-radius:50%;background:var(--c-primary);color:#fff}
 .bridge-ic .ic-svg{width:2rem;height:2rem}
 .bridge-badge{padding:.25rem .8rem;border-radius:99px;background:#fff;border:1px solid var(--c-primary);color:var(--c-primary);font-weight:800;font-size:.85rem;letter-spacing:.06em}
-.bridge.b-sim .bridge-card{border-style:dashed;border-width:2px;border-color:var(--c-primary);background:repeating-linear-gradient(135deg,var(--c-primary-50) 0 14px,var(--c-surface) 14px 28px)}
+.bridge.b-sim .bridge-card{border:1.5px solid #ead9a0;background:var(--c-gold-50)}
+.bridge.b-sim .bridge-badge{border-color:var(--c-gold-ink,#b45309);color:var(--c-gold-ink,#b45309)}
+.bridge.b-sim .bridge-ic{background:var(--c-gold-ink,#b45309)}
 .bridge.b-praktik .bridge-badge{background:var(--c-primary);color:#fff}
 .tb-home{display:inline-flex;align-items:center;gap:.4rem;margin-right:.6rem;padding:.4rem .8rem;border-radius:99px;border:1px solid var(--c-line);background:var(--c-surface);color:var(--c-head);font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
 .tb-home .ic-svg{width:1.05rem;height:1.05rem}
@@ -1957,6 +1959,25 @@ html[style*="font-size: 130%"] .st-body{grid-template-columns:9.5rem minmax(0,1f
 .vp-chip.is-done{background:var(--c-primary);color:#fff;border-color:var(--c-primary)}
 .vp-chip.is-progress{border-color:var(--c-primary);box-shadow:0 0 0 2px var(--c-primary-50)}
 .vp-chip .ic-svg{width:1rem;height:1rem}
+
+/* Revisi 4 Des malam: pemandu bukan foto profil, warna simulasi tenang */
+.stage .ov-guide img,.ov-guide img{width:min(36vh,15rem);height:min(44vh,18rem);border-radius:22px;border:0;box-shadow:none;object-fit:cover;object-position:top center;background:linear-gradient(180deg,var(--c-primary-50),var(--c-gold-50))}
+.ov-guide{position:relative;gap:.8rem}
+.ov-guide figcaption{order:-1;position:relative;border-radius:16px}
+.ov-guide figcaption::after{content:"";position:absolute;left:50%;bottom:-.4rem;width:.8rem;height:.8rem;background:inherit;transform:translateX(-50%) rotate(45deg)}
+/* Beranda: pemandu persegi (bukan foto profil bulat) dan ruang terisi di layar tinggi */
+.v3-hello .disc{width:9rem;height:11rem;border-radius:22px;background:linear-gradient(180deg,var(--c-primary-50),var(--c-gold-50));border:0;box-shadow:none}
+.v3-hello .disc img{width:100%;height:100%;object-fit:cover;object-position:top center}
+@media(min-height:860px){
+ .v3-hello{padding:1.8rem 2.2rem}
+ .v3-hello .disc{width:12rem;height:14.5rem}
+ .v3-hello h1{font-size:clamp(1.9rem,3.2vw,2.6rem)}
+ .v3-info{min-height:min(30rem,42dvh);gap:1.3rem;margin-top:1.4rem}
+ .v3-info section{padding:1.8rem 1.9rem;gap:.8rem}
+ .v3-info h2{font-size:1.4rem}.v3-info p,.v3-info li{font-size:1.15rem}
+ .vp-big b{font-size:2.6rem}
+ .vp-chip{width:2.5rem;height:2.5rem}
+}
 
 </style>
 
@@ -2048,7 +2069,7 @@ const modIcon=id=>`<span class="mod-icon" aria-hidden="true"><svg viewBox="0 0 2
 const titles={1:'Selamat datang di VideaLearn',2:'Petunjuk penggunaan',3:'Tujuan pembelajaran',4:'Coba contoh hasil akhir',5:'Pilih materi pembelajaran',6:'Kenalan dengan Lumi Education',7:'Mengenal tampilan Lumi',8:'Membuat project Course Presentation',9:'Langkah-langkah membuat project',10:'Coba sendiri: Membuat project',11:'Merancang struktur presentasi',12:'Membuat halaman pembuka & menu utama',13:'Membuat halaman materi',14:'Membuat evaluasi & penutup',15:'Checklist struktur presentasi',16:'Mengenal tombol navigasi',17:'Membuat tombol navigasi',18:'Menghubungkan tombol navigasi',19:'Menguji navigasi dengan preview',20:'Coba sendiri: Navigasi',21:'Mengenal elemen interaktif',22:'Tutorial elemen interaktif',23:'Coba sendiri: Elemen interaktif',24:'Preview keseluruhan media',25:'Produk Saya: Checklist akhir',26:'Media Saya Selesai',27:'Penutup pelatihan'};
 const intros={2:'Kenali tombol dan bagian yang dipakai selama belajar.',3:'Kemampuan yang ingin dicapai setelah mengikuti tutorial.',4:'Coba alur Course Presentation sebelum Anda membuatnya sendiri.',5:'Pilih materi sesuai kebutuhan. Anda tidak harus belajar berurutan.',6:'Kenali fungsi Lumi dan Course Presentation melalui tiga penjelasan singkat.',7:'Jelajahi area kerja pada ilustrasi berikut. Pilih penanda untuk mengetahui fungsinya.',8:'Pelajari cara membuat project baru, lalu coba lewat simulasi.',9:'Ikuti empat langkah berikut sambil membuka Lumi di laptop Anda.',10:'Praktikkan langkah pembuatan project pada aplikasi Lumi yang Anda gunakan.',11:'Susun alur halaman sebelum memasukkan materi. Struktur yang jelas memudahkan navigasi.',12:'Siapkan dua halaman pertama yang menjadi pintu masuk presentasi interaktif.',13:'Tambahkan halaman berisi materi yang singkat dan mudah dipahami.',14:'Lengkapi presentasi dengan halaman evaluasi dan penutup.',15:'Tandai halaman yang telah Anda buat pada project Lumi.',16:'Pelajari fungsi tombol navigasi sebelum membuatnya.',17:'Buat tombol navigasi dalam project Course Presentation.',18:'Hubungkan tiap tombol ke halaman tujuan yang sesuai.',19:'Gunakan preview untuk mencoba perpindahan antarslide.',20:'Praktikkan navigasi pada project yang sama dan periksa tombol satu per satu.',21:'Pilih jenis aktivitas yang sesuai dengan kebutuhan belajar peserta didik.',22:'Lihat panduan Multiple Choice, True/False, atau Fill in the Blanks.',23:'Buat minimal satu aktivitas interaktif pada Course Presentation Anda.',24:'Tinjau presentasi dari halaman pembuka sampai penutup.',25:'Periksa tujuh komponen produk untuk memastikan presentasi siap digunakan.'};
 /* Peran tiap scene menurut storyboard: membantu guru tahu sedang membaca, berlatih, atau memeriksa. */
-const TYPE={1:'Beranda',2:'Orientasi',3:'Orientasi',4:'Orientasi',5:'Menu Materi',6:'Penjelasan',7:'Eksplorasi',8:'Tutorial',9:'Langkah-Langkah',10:'Coba Sendiri',11:'Penjelasan',12:'Tutorial',13:'Tutorial',14:'Tutorial',15:'Checklist',16:'Penjelasan',17:'Tutorial',18:'Tutorial',19:'Tutorial',20:'Coba Sendiri',21:'Penjelasan',22:'Tutorial',23:'Coba Sendiri',24:'Tutorial',25:'Checklist',26:'Penyelesaian',27:'Penutup'};
+const TYPE={1:'Beranda',2:'Pengantar',3:'Pengantar',4:'Pengantar',5:'Menu Materi',6:'Penjelasan',7:'Eksplorasi',8:'Tutorial',9:'Langkah-Langkah',10:'Coba Sendiri',11:'Penjelasan',12:'Tutorial',13:'Tutorial',14:'Tutorial',15:'Checklist',16:'Penjelasan',17:'Tutorial',18:'Tutorial',19:'Tutorial',20:'Coba Sendiri',21:'Penjelasan',22:'Tutorial',23:'Coba Sendiri',24:'Tutorial',25:'Checklist',26:'Penyelesaian',27:'Penutup'};
 /* Langkah yang berbeda antara Lumi Desktop dan Lumi Cloud ditulis terpisah; langkah di dalam editor sama. */
 const guide={
  project:{desktop:['Buka aplikasi Lumi. Daftar jenis konten H5P (H5P Hub) langsung tampil. Bila Lumi sudah terbuka, pilih menu File › New.','Ketik Course Presentation pada kolom pencarian, lalu klik Details.','Klik Use. Bila tombolnya bertuliskan Install, klik Install dulu (perlu internet sekali).','Tulis judul pada kolom Title, lalu simpan lewat menu File › Save (Ctrl+S): pilih folder dan nama file .h5p.'],
@@ -2176,7 +2197,7 @@ function goto(n,opts={}){stopWelcome();n=Number(n);if(!Number.isInteger(n)||n<1|
  if(old!==n){state.selected='';state.activeTab=opts.tab||(VIDEO[videoKey(n)]?'video':'langkah');state.step=0;state.screen=opts.screen==='last'?999:0}
  persist();moveFocus=true;render();if(old!==n){hideModal(true);playSound(n===26||n===27?'finish':'nav')}}
 function notify(s){let el=$('toast');el.textContent=s;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),3200)}
-function groupOf(n){const m=moduleOf(n);if(m)return {label:`Materi ${m.id} · ${m.name}`,scenes:range(m)};if(n<=5)return {label:n===1?'Beranda':n===5?'Menu Materi':'Orientasi',scenes:[1,2,3,4,5]};return {label:'Penutup',scenes:[27]}}
+function groupOf(n){const m=moduleOf(n);if(m)return {label:`Materi ${m.id} · ${m.name}`,scenes:range(m)};if(n<=5)return {label:n===1?'Beranda':n===5?'Menu Materi':'Pengantar',scenes:[1,2,3,4,5]};return {label:'Penutup',scenes:[27]}}
 /* Timeline scene dalam materi aktif: sudah dibuka · sedang dibuka · belum dibuka */
 function sceneTimeline(m,no){return `<ol class="side-steps" aria-label="Scene dalam Materi ${m.id}">${range(m).map(n=>{const st=n===no?'now':state.visited.includes(n)?'seen':'todo',lbl={now:'sedang dibuka',seen:'sudah dibuka',todo:'belum dibuka'}[st];
  return `<li class="ss-${st}"><button class="side-step" data-go="${n}" ${st==='now'?'aria-current="step"':''}><span class="ss-dot" aria-hidden="true">${st==='seen'?ic('tick'):''}</span><span class="ss-text"><span class="ss-title">${safe(titles[n])}</span><span class="ss-meta">${secNo(n)} · ${safe(TYPE[n])}<span class="sr-only">, ${lbl}</span></span></span></button></li>`}).join('')}</ol>`}
@@ -2266,7 +2287,7 @@ const CERT_COURSE='Membuat Course Presentation Interaktif dengan Lumi Education'
 const CERT_OUTCOMES=['Menjelaskan fungsi Lumi Education dan Course Presentation.','Membuat project Course Presentation baru.','Menyusun halaman pembuka, menu, materi, evaluasi, dan penutup.','Membuat dan menghubungkan navigasi antarhalaman.','Menambahkan minimal satu elemen interaktif.','Meninjau media melalui preview sebelum dibagikan.'];
 function head(no,mascot){const m=moduleOf(no),sec=secNo(no),vf=VIDEO[no];
  const tag=m?`Materi ${m.id} · ${safe(m.name)} · Bagian ${no-m.start+1} dari ${m.end-m.start+1}`:'Pengantar';
- const meta=`<ul class="head-meta"><li><span class="type-badge">${safe(TYPE[no])}</span></li>${vf?`<li>${ic('play')} Video ${mmss(VIDEO_SEC[vf]||0)}</li>`:''}</ul>`;
+ const meta=`<ul class="head-meta">${TYPE[no]==='Pengantar'?'':`<li><span class="type-badge">${safe(TYPE[no])}</span></li>`}${vf?`<li>${ic('play')} Video ${mmss(VIDEO_SEC[vf]||0)}</li>`:''}</ul>`;
  return `<div class="page-head" ${mascot?`data-mascot="${mascot}"`:''}><div class="kicker">${tag}</div><h1 tabindex="-1">${sec?`<span class="sec-no">${sec}</span>`:''}${safe(titles[no])}</h1>${meta}${intros[no]?(m?`<div class="objective"><strong>Tujuan bagian ini</strong><p>${safe(intros[no])}</p></div>`:`<p>${safe(intros[no])}</p>`):''}</div>`}
 /* Navigasi yang sama di setiap scene: Kembali · Menu Materi · Lanjut */
 function sceneNav(no){return `<nav class="scene-nav" aria-label="Navigasi halaman"><div class="nav-prev"><button class="btn outline" id="navPrev" data-action="screen-prev">← Kembali</button></div><div class="nav-mid"><span class="screen-pos" id="screenPos"></span><div class="screen-dots" id="screenDots" aria-hidden="true"></div></div><div class="nav-next"><button class="btn" id="navNext" data-action="screen-next">Lanjut →</button></div></nav>`}
