@@ -1866,6 +1866,98 @@ html[style*="font-size: 130%"] .st-body{grid-template-columns:9.5rem minmax(0,1f
 .sim-screen{color-scheme:light;--c-head:#1f2240;--c-ink:#1f2240;--c-muted:#545876;--c-subtle:#656985}
 .sim-screen .ed-empty{color:#6f7a90}
 
+/* ===== Revisi dosen 3 Des 2026 ===== */
+/* Latihan formatif: soal lebih besar dan tebal daripada pilihan jawaban */
+.quiz-panel .quiz-question{font-size:1.3rem;line-height:1.45;font-weight:800}
+.quiz-panel .quiz-case{font-size:1.05rem;line-height:1.6}
+.quiz-panel .quiz-option{font-size:.95rem;font-weight:500;line-height:1.45}
+.quiz-panel .quiz-heading h3{font-size:1.3rem}
+.quiz-panel .kicker{font-size:.8rem}
+/* Simulasi: tulisan tugas dan soal terbaca jelas, soal lebih besar dari jawaban */
+.sim-wrap .sim-task{font-size:1.1rem;line-height:1.55;color:var(--c-head)}
+.sim-wrap .sim-win h5{font-size:1.2rem;line-height:1.4;font-weight:800;margin:.2rem 0 .5rem}
+.sim-wrap .sim-ans{font-size:.9rem;font-weight:500;max-width:30rem}
+.sim-wrap .ed-dialog{font-size:.95rem}
+.sim-wrap .ed-dialog input:not([type=checkbox]){font-size:1rem;padding:.55rem .7rem}
+.sim-wrap .ed-tools{font-size:.8rem}
+.sim-wrap .ed-tools *{font-size:inherit}
+.sim-wrap .sim-note,.sim-wrap .sim-foot,.sim-wrap .muted{font-size:.85rem}
+@media(min-width:861px) and (min-height:561px){.sim-wrap .ed-canvas{min-height:14rem}}
+/* Keterangan kecil yang sulit dibaca dinaikkan */
+#workspace :is(.ex-note,.note,figcaption,.shot-do small){font-size:.9rem}
+/* Lantai ukuran huruf: tidak ada teks di bawah 14px pada tampilan normal */
+#workspace :is(.stepper li b,.shot-zoom-k,.lesson-head .kicker,.help-btn,.vthumb-sub,.vchap-h,.vchap-t,.vchap-btn,.shot-k,.type-badge,.chip,.btn.small,.ex-head,.ex-head span,.vthumb-k),.screen-pos,#screenPos{font-size:.9rem}
+.video-tools .btn,.vchap-btn *{font-size:.9rem}
+.stage .note{font-size:.95rem}
+/* Maskot menunjuk / membantu menjelaskan di Materi 4 */
+.agent-tip{display:flex;align-items:flex-end;gap:.75rem;margin-top:1.1rem}
+.agent-tip img{flex:none;width:5.5rem;height:auto}
+.agent-tip .info-panel{position:relative;flex:1;margin:0}
+.agent-tip .info-panel::before{content:"";position:absolute;left:-.5rem;bottom:1rem;width:1rem;height:1rem;background:inherit;transform:rotate(45deg);border-radius:2px}
+/* Logo lingkaran di kredit: lebih besar dan hidup */
+.credits-unit img{border-radius:50%;box-shadow:0 0 0 3px var(--c-primary-50,#eef0ff),0 4px 12px #4b3fc233;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.credits-unit img:hover{transform:rotate(-8deg) scale(1.12)}
+@media(prefers-reduced-motion:no-preference){.credits-unit img{animation:logo-hidup 4s ease-in-out infinite}}
+@keyframes logo-hidup{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-3px) rotate(-6deg)}60%{transform:translateY(0) rotate(5deg)}}
+.v3-hello .credits-unit img{width:36px;height:36px}
+/* Gambar layar Lumi dibuat lebih besar di laptop */
+@media(min-width:861px) and (min-height:561px){
+ .shot-card{grid-template-columns:minmax(0,2.1fr) minmax(0,1fr)}
+ .shot-zoom img{max-height:calc(100dvh - 12.5rem);aspect-ratio:4/3;height:auto;object-fit:cover;object-position:center}
+}
+/* Penanda tahap: tombol yang jelas bisa dipencet (kembali ke tahap sebelumnya) */
+.stepper .step-btn{display:flex;align-items:center;gap:inherit;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;border-radius:99px}
+.stepper li:not(.cur):hover{background:var(--c-primary-50)}
+.stepper .step-btn:focus-visible{outline:3px solid var(--c-primary);outline-offset:3px}
+:is(button,[role=button],[data-action]):not(:disabled):not([aria-disabled="true"]){cursor:pointer}
+
+/* ===== Revisi Bu Lisda (4 Des 2026) ===== */
+.bridge-card{display:grid;justify-items:center;text-align:center;gap:.7rem;max-width:44rem;margin:0 auto;padding:clamp(1.4rem,4vh,2.6rem) clamp(1.2rem,4vw,3rem);border:1px solid var(--c-line);border-radius:26px;background:linear-gradient(160deg,var(--c-primary-50),var(--c-surface) 62%);box-shadow:var(--sh-sm)}
+.bridge-card h2{margin:0;font-size:clamp(1.5rem,3.2vw,2.1rem);color:var(--c-head)}
+.bridge-card p{margin:0;font-size:1.12rem;line-height:1.65;color:var(--c-ink)}
+.bridge-card .bridge-lead{font-weight:700;color:var(--c-head)}
+.bridge-ic{display:grid;place-items:center;width:4.2rem;height:4.2rem;border-radius:50%;background:var(--c-primary);color:#fff}
+.bridge-ic .ic-svg{width:2rem;height:2rem}
+.bridge-badge{padding:.25rem .8rem;border-radius:99px;background:#fff;border:1px solid var(--c-primary);color:var(--c-primary);font-weight:800;font-size:.85rem;letter-spacing:.06em}
+.bridge.b-sim .bridge-card{border-style:dashed;border-width:2px;border-color:var(--c-primary);background:repeating-linear-gradient(135deg,var(--c-primary-50) 0 14px,var(--c-surface) 14px 28px)}
+.bridge.b-praktik .bridge-badge{background:var(--c-primary);color:#fff}
+.tb-home{display:inline-flex;align-items:center;gap:.4rem;margin-right:.6rem;padding:.4rem .8rem;border-radius:99px;border:1px solid var(--c-line);background:var(--c-surface);color:var(--c-head);font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
+.tb-home .ic-svg{width:1.05rem;height:1.05rem}
+.tb-home:hover{background:var(--c-primary-50)}
+@media(max-width:700px){.tb-home span{display:none}.tb-home{padding:.45rem}}
+.v3-info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1rem}
+.v3-info section{padding:1.1rem 1.25rem;border:1px solid var(--c-line);border-radius:20px;background:var(--c-surface);box-shadow:var(--sh-sm);display:grid;align-content:start;gap:.5rem}
+.v3-info h2{margin:0;font-size:1.1rem;color:var(--c-head)}
+.v3-info p,.v3-info li{margin:0;font-size:.98rem;line-height:1.5;color:var(--c-ink)}
+.vp-big{font-size:1.15rem!important}.vp-big b{font-size:2rem;color:var(--c-primary)}
+.vp-bar{height:.7rem;border-radius:99px;background:var(--c-primary-50);overflow:hidden}.vp-bar i{display:block;height:100%;background:linear-gradient(90deg,#3b82f6,#7c3aed);border-radius:99px}
+.vp-note{color:var(--c-muted)!important}
+.v3-cara ol{margin:0;padding-left:1.2rem;display:grid;gap:.3rem}
+.vp-karya{display:grid;gap:.15rem}.vp-karya strong{font-size:1.1rem;color:var(--c-head)}.vp-karya span{color:var(--c-muted);font-size:.92rem}
+@media(max-width:860px){.v3-info{grid-template-columns:1fr}}
+.pilih-studio{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.ps-opt{display:grid;align-content:start;gap:.6rem;padding:1rem;border:1px solid var(--c-line);border-radius:16px}
+.ps-opt h3{margin:0}.ps-opt p{margin:0}
+@media(max-width:640px){.pilih-studio{grid-template-columns:1fr}}
+.contoh-mapel .btn-row{justify-content:flex-start}
+/* Layar kedua Beranda: kartu mengisi ruang */
+.v3-info{align-items:stretch;min-height:min(22rem,60dvh);margin-top:0}
+.v3-info section{align-content:start;padding:1.5rem}
+.v3-info h2{font-size:1.3rem}.v3-info p,.v3-info li{font-size:1.05rem}
+/* Beranda satu layar: kartu hello ringkas + tiga kartu info */
+.v3-info{min-height:0;margin-top:.9rem}
+.v3-hello{padding:1rem 1.6rem}
+.v3-hello .disc{width:8rem;height:8rem}.v3-hello figcaption{display:none}
+.v3-hello h1{font-size:clamp(1.4rem,2.6vw,1.9rem);margin:.25rem 0}
+.v3-hello .credits-unit strong{display:none}
+.v3-info section{padding:1rem 1.2rem}
+.v3-info h2{font-size:1.15rem}.v3-info p,.v3-info li{font-size:1rem}
+.vp-chips{display:flex;gap:.4rem;flex-wrap:wrap}
+.vp-chip{display:grid;place-items:center;width:2.3rem;height:2.3rem;border-radius:50%;border:1px solid var(--c-line);background:var(--c-surface);color:var(--c-primary);font:inherit;font-weight:800;cursor:pointer}
+.vp-chip.is-done{background:var(--c-primary);color:#fff;border-color:var(--c-primary)}
+.vp-chip.is-progress{border-color:var(--c-primary);box-shadow:0 0 0 2px var(--c-primary-50)}
+.vp-chip .ic-svg{width:1rem;height:1rem}
+
 </style>
 
 </head>
@@ -1886,7 +1978,6 @@ html[style*="font-size: 130%"] .st-body{grid-template-columns:9.5rem minmax(0,1f
  </div></div><button class="side-link" id="helpBtn"><span class="ic" data-ic="help"></span>Bantuan</button></div>
       <div class="side-label">Ruang belajar</div>
       <button class="side-link" data-go="1"><span class="ic" data-ic="home"></span>Beranda</button>
-      <button class="side-link" data-go="5"><span class="ic" data-ic="grid"></span>Menu Materi</button>
       <button class="side-link" data-go="2"><span class="ic" data-ic="info"></span>Petunjuk</button>
       <div class="side-divider"></div>
       <div class="side-label" id="sideModulesLabel">Materi pelatihan</div>
@@ -1989,7 +2080,7 @@ if(!Array.isArray(state.visited))state.visited=[];if(!Array.isArray(state.comple
 if(!['video','langkah','coba','checklist'].includes(state.activeTab))state.activeTab='langkah';
 let videoURLs={},toastTimer=null,lastFocus=null,moveFocus=false;
 let audioEnabled=true, audioContext=null;
-const quizItems={"6": {"kasus": "Bu Sari ingin siswa kelas 4 mempelajari siklus air secara mandiri di rumah. Medianya harus memuat beberapa halaman penjelasan, tombol untuk berpindah halaman, dan kuis yang langsung memberi umpan balik.", "q": "Jenis konten H5P mana yang paling sesuai dengan kebutuhan Bu Sari?", "options": ["Video biasa, karena siswa cukup menonton penjelasan di rumah", "Course Presentation, karena memuat beberapa slide yang bisa diberi tombol navigasi dan kuis berumpan balik", "Dokumen PDF, karena mudah dibagikan dan dicetak", "Fill in the Blanks saja, karena kuis sudah mewakili seluruh materi"], "correct": 1, "why": "Kebutuhan Bu Sari mencakup tiga hal sekaligus: banyak halaman, navigasi, dan kuis berumpan balik. Course Presentation memenuhi ketiganya; pilihan lain hanya memenuhi sebagian atau tidak interaktif."}, "9": {"kasus": "Pak Dedi membuat project di Lumi Desktop pada laptop sekolah yang tidak terhubung internet. Saat mencari Course Presentation, tombol yang muncul adalah Install, bukan Use.", "q": "Tindakan apa yang paling tepat dilakukan Pak Dedi?", "options": ["Menghapus lalu memasang ulang aplikasi Lumi Desktop", "Menyusun materinya di pengolah kata dan menunda pembuatan media", "Memilih jenis konten lain yang sudah terpasang walaupun tidak sesuai rancangan", "Menghubungkan laptop ke internet sekali untuk memasang Course Presentation, lalu melanjutkan pekerjaan tanpa internet"], "correct": 3, "why": "Tombol Install berarti jenis konten belum diunduh dari H5P Hub. Pemasangan cukup sekali dengan internet; setelah itu Lumi Desktop dapat dipakai luring. Memasang ulang aplikasi tidak menyelesaikan masalah."}, "11": {"kasus": "Rancangan Bu Lina: slide 1 berisi kuis, slide 2 berisi materi, slide 3 berisi judul, dan tidak ada menu. Saat diuji, siswa bingung harus mulai dari mana.", "q": "Perbaikan rancangan mana yang paling tepat?", "options": ["Menyusun ulang menjadi Pembuka → Menu Utama → Materi → Evaluasi → Penutup", "Menghapus slide materi supaya presentasi lebih singkat", "Memberi warna latar berbeda pada setiap slide", "Menambah lebih banyak soal pada slide pertama agar siswa langsung aktif"], "correct": 0, "why": "Kebingungan siswa berasal dari urutan yang tidak logis dan tidak adanya menu. Struktur lima bagian memberi titik awal yang jelas dan pilihan yang terarah; pilihan lain tidak menyentuh sumber masalah."}, "13": {"kasus": "Slide materi Pak Andi berisi tiga paragraf panjang dan satu gambar tanpa Alternative text. Salah satu siswanya memakai pembaca layar.", "q": "Perbaikan mana yang paling tepat?", "options": ["Menambah satu paragraf penjelasan lagi agar materi lengkap", "Menghapus gambar agar slide lebih sederhana", "Meringkas teks menjadi poin-poin singkat dan mengisi Alternative text pada gambar", "Memperbesar ukuran huruf seluruh paragraf tanpa mengubah isinya"], "correct": 2, "why": "Dua masalahnya adalah beban baca yang tinggi dan gambar yang tidak dapat dibaca pembaca layar. Poin singkat mengurangi beban baca, dan Alternative text membuat gambar dapat dipahami semua siswa."}, "16": {"kasus": "Saat uji coba, siswa yang berada di slide materi ketiga ingin kembali memilih materi lain. Di slide itu hanya ada tombol Next, sehingga siswa harus melewati semua slide berikutnya.", "q": "Tombol apa yang perlu ditambahkan, dan ke mana tujuannya?", "options": ["Tombol Next tambahan di sudut lain slide", "Tombol Back yang menuju slide sebelumnya", "Tidak perlu tombol; hapus saja slide materi yang lain", "Tombol Home dengan Go to slide ke nomor slide Menu Utama"], "correct": 3, "why": "Siswa butuh jalan pintas ke menu, bukan sekadar mundur satu slide. Tombol Back hanya ke slide sebelumnya, sedangkan Home yang diarahkan ke Menu Utama langsung memecahkan masalah."}, "19": {"kasus": "Saat media diuji di tab View, tombol Evaluasi pada Menu Utama justru membuka slide penutup.", "q": "Apa penyebab paling mungkin dan perbaikannya?", "options": ["Tombol harus diganti gambar agar tujuannya benar", "Nomor slide tujuan pada Go to slide salah; buka Edit, klik dua kali area tombol, lalu perbaiki nomornya", "Aplikasi Lumi rusak dan harus dipasang ulang", "Slide penutup mengganggu tombol, sehingga perlu dihapus"], "correct": 1, "why": "Tombol berfungsi tetapi menuju slide yang salah, sehingga masalahnya ada pada pengaturan tujuan Go to slide, bukan pada aplikasi atau slide lain."}, "21": {"kasus": "Bu Wati ingin memastikan siswa dapat menuliskan sendiri istilah \"fotosintesis\" pada kalimat \"Tumbuhan membuat makanannya melalui proses …\", bukan sekadar menebak.", "q": "Aktivitas mana yang paling tepat?", "options": ["Multiple Choice dengan dua pilihan jawaban", "True/False dengan pernyataan tentang fotosintesis", "Fill in the Blanks dengan jawaban yang ditandai *fotosintesis*", "Slide teks yang menjelaskan fotosintesis tanpa soal"], "correct": 2, "why": "Tujuan Bu Wati adalah siswa menuliskan istilah sendiri. Fill in the Blanks menuntut jawaban tertulis, sedangkan True/False dan pilihan ganda dua opsi memberi peluang menebak yang besar."}, "24": {"kasus": "Sebelum membagikan media, seorang guru hanya memeriksa slide 1 dan 2 di tab View, lalu langsung mengekspor. Esoknya siswa melaporkan tombol Check pada soal isian tidak terlihat.", "q": "Bagaimana penilaian Anda terhadap langkah guru tersebut?", "options": ["Kurang tepat; seluruh alur dari pembuka sampai penutup, termasuk menjawab setiap soal, harus diuji sebelum mengekspor", "Kurang tepat; soal isian memang tidak dapat dipakai di Course Presentation", "Sudah tepat; masalah muncul karena file diekspor sebagai HTML", "Sudah tepat; siswa seharusnya memakai Lumi Desktop sendiri"], "correct": 0, "why": "Masalah pada soal isian akan terlihat bila semua slide diuji dan setiap soal dicoba. Pengujian sebagian membuat kesalahan baru ditemukan siswa."}};
+const quizItems={"6": {"kasus": "Bu Sari ingin siswa kelas 4 mempelajari siklus air secara mandiri di rumah. Medianya harus memuat beberapa halaman penjelasan, tombol untuk berpindah halaman, dan kuis yang langsung memberi umpan balik.", "q": "Jenis konten H5P mana yang paling sesuai dengan kebutuhan Bu Sari?", "options": ["Video biasa, karena siswa cukup menonton penjelasan lalu mengerjakan latihan di buku catatan", "Course Presentation, karena berisi slide, tombol navigasi, dan kuis berumpan balik", "Dokumen PDF, karena mudah dibagikan ke siswa dan bisa dicetak kapan saja", "Fill in the Blanks saja, karena satu kuis sudah mewakili seluruh materi pelajaran"], "correct": 1, "why": "Kebutuhan Bu Sari mencakup tiga hal sekaligus: banyak halaman, navigasi, dan kuis berumpan balik. Course Presentation memenuhi ketiganya; pilihan lain hanya memenuhi sebagian atau tidak interaktif."}, "9": {"kasus": "Pak Dedi membuat project di Lumi Desktop pada laptop sekolah yang tidak terhubung internet. Saat mencari Course Presentation, tombol yang muncul adalah Install, bukan Use.", "q": "Tindakan apa yang paling tepat dilakukan Pak Dedi?", "options": ["Menghapus lalu memasang ulang seluruh aplikasi Lumi Desktop di laptop sekolah", "Menyusun materinya di pengolah kata dan menunda pembuatan media interaktif", "Memilih jenis konten lain yang sudah terpasang walaupun tidak sesuai dengan rancangan media", "Terhubung ke internet sekali untuk memasang Course Presentation, lalu bekerja offline"], "correct": 3, "why": "Tombol Install berarti jenis konten belum diunduh dari H5P Hub. Pemasangan cukup sekali dengan internet; setelah itu Lumi Desktop dapat dipakai luring. Memasang ulang aplikasi tidak menyelesaikan masalah."}, "11": {"kasus": "Rancangan Bu Lina: slide 1 berisi kuis, slide 2 berisi materi, slide 3 berisi judul, dan tidak ada menu. Saat diuji, siswa bingung harus mulai dari mana.", "q": "Perbaikan rancangan mana yang paling tepat?", "options": ["Menyusun ulang menjadi Pembuka → Menu Utama → Materi → Evaluasi → Penutup", "Menghapus slide materi supaya presentasi menjadi jauh lebih singkat dan ringan", "Memberi warna latar yang berbeda pada setiap slide agar tampil lebih menarik", "Menambah lebih banyak soal pada slide pertama agar siswa langsung aktif sejak awal"], "correct": 0, "why": "Kebingungan siswa berasal dari urutan yang tidak logis dan tidak adanya menu. Struktur lima bagian memberi titik awal yang jelas dan pilihan yang terarah; pilihan lain tidak menyentuh sumber masalah."}, "13": {"kasus": "Slide materi Pak Andi berisi tiga paragraf panjang dan satu gambar tanpa Alternative text. Salah satu siswanya memakai pembaca layar.", "q": "Perbaikan mana yang paling tepat?", "options": ["Menambah satu paragraf penjelasan lagi di bawah teks agar materi terlihat lengkap", "Menghapus semua gambar dari slide agar tampilannya lebih sederhana", "Meringkas teks menjadi poin singkat dan mengisi Alternative text gambar", "Memperbesar ukuran huruf seluruh paragraf tanpa mengubah isi teksnya"], "correct": 2, "why": "Dua masalahnya adalah beban baca yang tinggi dan gambar yang tidak dapat dibaca pembaca layar. Poin singkat mengurangi beban baca, dan Alternative text membuat gambar dapat dipahami semua siswa."}, "16": {"kasus": "Saat uji coba, siswa yang berada di slide materi ketiga ingin kembali memilih materi lain. Di slide itu hanya ada tombol Next, sehingga siswa harus melewati semua slide berikutnya.", "q": "Tombol apa yang perlu ditambahkan, dan ke mana tujuannya?", "options": ["Tombol Next tambahan yang diletakkan di sudut lain pada slide itu", "Tombol Back yang menuju slide sebelumnya dalam urutan presentasi", "Tidak perlu tombol; cukup hapus saja semua slide materi yang lain", "Tombol Home dengan Go to slide ke nomor Menu Utama"], "correct": 3, "why": "Siswa butuh jalan pintas ke menu, bukan sekadar mundur satu slide. Tombol Back hanya ke slide sebelumnya, sedangkan Home yang diarahkan ke Menu Utama langsung memecahkan masalah."}, "19": {"kasus": "Saat media diuji di tab View, tombol Evaluasi pada Menu Utama justru membuka slide penutup.", "q": "Apa penyebab paling mungkin dan perbaikannya?", "options": ["Tombol harus diganti dengan gambar agar tujuan tombolnya menjadi benar semuanya, bukan lagi tulisan", "Nomor tujuan Go to slide salah; klik dua kali area tombol, lalu perbaiki nomornya", "Aplikasi Lumi rusak sehingga harus dipasang ulang dari awal di laptop lain yang masih baru", "Slide penutup mengganggu kerja tombol, sehingga slide itu perlu dihapus saja"], "correct": 1, "why": "Tombol berfungsi tetapi menuju slide yang salah, sehingga masalahnya ada pada pengaturan tujuan Go to slide, bukan pada aplikasi atau slide lain."}, "21": {"kasus": "Bu Wati ingin memastikan siswa dapat menuliskan sendiri istilah \"fotosintesis\" pada kalimat \"Tumbuhan membuat makanannya melalui proses …\", bukan sekadar menebak.", "q": "Aktivitas mana yang paling tepat?", "options": ["Multiple Choice dengan dua pilihan jawaban saja", "True/False dengan satu pernyataan tentang fotosintesis", "Fill in the Blanks dengan kata ditandai *fotosintesis*", "Slide teks yang menjelaskan fotosintesis tanpa soal apa pun"], "correct": 2, "why": "Tujuan Bu Wati adalah siswa menuliskan istilah sendiri. Fill in the Blanks menuntut jawaban tertulis, sedangkan True/False dan pilihan ganda dua opsi memberi peluang menebak yang besar."}, "24": {"kasus": "Sebelum membagikan media, seorang guru hanya memeriksa slide 1 dan 2 di tab View, lalu langsung mengekspor. Esoknya siswa melaporkan tombol Check pada soal isian tidak terlihat.", "q": "Bagaimana penilaian Anda terhadap langkah guru tersebut?", "options": ["Kurang tepat; seluruh alur dari pembuka sampai penutup, termasuk soal, perlu diuji", "Kurang tepat; soal isian memang tidak dapat dipakai di dalam Course Presentation sama sekali", "Sudah tepat; masalah itu muncul karena file diekspor dalam format HTML biasa", "Sudah tepat; siswa seharusnya memakai aplikasi Lumi Desktop sendiri di rumah masing-masing"], "correct": 0, "why": "Masalah pada soal isian akan terlihat bila semua slide diuji dan setiap soal dicoba. Pengujian sebagian membuat kesalahan baru ditemukan siswa."}};
 /* Bank soal diperbarui ke versi HOTS: jawaban lama tidak berlaku lagi */
 if(state.quizVer!==2){state.quiz={};state.quizVer=2}
 function playSound(type='click'){
@@ -2247,7 +2338,7 @@ function moduleCards(){return `<div class="legend" aria-label="Keterangan status
    Layar lebar: panel menempel di kanan. Layar kecil: media terbuka di bawah item (akordeon). */
 let featIdx=0;
 const FEATURES=[
- {title:'Enam materi, bebas dipilih',desc:'Mulai dari materi mana pun. Status setiap materi tampil sebagai Belum dimulai, Sedang dipelajari, atau Selesai.',go:'data-go="5"',cta:'Buka Menu Materi',
+ {title:'Enam materi, berurutan',desc:'Belajar dari Materi 1 sampai 6. Status setiap materi tampil sebagai Belum dimulai, Sedang dipelajari, atau Selesai.',go:'data-go="1"',cta:'Ke Beranda',
   media:()=>`<ul class="feat-mods">${modules.map(m=>`<li>${modIcon(m.id)}<span>${m.id}. ${safe(m.name)}</span>${statusChip(modStatus(m))}</li>`).join('')}</ul>`},
  {title:'Tutorial dalam tiga bagian',desc:'Setiap tutorial dibagi menjadi Video Tutorial, Langkah-Langkah, dan Coba Sendiri, sehingga instruksi panjang mudah diikuti.',go:'data-go="8"',cta:'Lihat contoh tutorial',
   media:()=>`<div class="feat-tabs"><span>1 · Video</span><span class="on">2 · Langkah</span><span>3 · Coba Sendiri</span></div><ol class="steps" style="margin:.75rem 0 0">${guideSteps('project').slice(0,3).map((x,i)=>`<li class="${i===0?'current':''}">${safe(x)}</li>`).join('')}</ol>`},
@@ -2293,9 +2384,8 @@ function scene1(){const started=state.lastLearn>=6;const lt=state.lastLearn,lm=m
  `}
 function scene2(){let icons=[['←','Kembali','Kembali ke layar sebelumnya.'],['→','Lanjut','Satu-satunya tombol untuk maju. Satu layar berisi satu hal, jadi tidak perlu menggulir.'],[ic('list'),'Lima tahap','Setiap materi berurutan: Pahami, Tonton, Ikuti, Coba, lalu Cek. Penandanya ada di bagian atas.'],[ic('play'),'Tonton','Rekaman layar Lumi. Pilih bab untuk langsung ke bagian tertentu.'],[ic('pointer'),'Ikuti dan Coba','Ikuti gambar Lumi satu langkah per layar, lalu coba di simulasi dan di Lumi Anda.'],[ic('check'),'Cek','Soal studi kasus dengan umpan balik. Materi selesai otomatis setelah semua layarnya dibuka.'],[ic('grid'),'Menu samping','Daftar materi, Cari, Pengaturan, dan Bantuan. Buka lewat tombol garis tiga di kiri atas.'],[ic('gear'),'Pengaturan','Ukuran huruf, mode tampilan, suara, dan musik.']];let i=Number(state.selected||0);if(!icons[i])i=0;
  return `${head(2,'point')}<div class="grid-2"><section class="card"><h2 class="ct">Kenali tombol dan bagian</h2><div class="navigator">${icons.map((x,n)=>`<button aria-pressed="${i===n}" class="${i===n?'selected':''}" data-action="select" data-value="${n}"><span aria-hidden="true">${x[0]}</span> ${x[1]}</button>`).join('')}</div></section><section class="card" aria-live="polite"><div class="pill-icon" aria-hidden="true">${icons[i][0]}</div><h2 class="ct">${icons[i][1]}</h2><p>${icons[i][2]}</p><div class="info-panel">VideaLearn dapat dibuka di laptop maupun HP. Progres tersimpan otomatis di browser ini dan selalu tampil di bilah atas. Daftar materi ada di menu samping.</div></section></div>`}
-function scene3(){let outcomes=['Menjelaskan fungsi Lumi Education dan Course Presentation.','Membuat project Course Presentation baru.','Menyusun halaman pembuka, menu, materi, evaluasi, dan penutup.','Membuat dan menghubungkan navigasi antarhalaman.','Menambahkan minimal satu elemen interaktif.','Meninjau media melalui preview.'];return `${head(3,'calm')}<div class="card"><h2 class="ct">Setelah mengikuti tutorial, Bapak/Ibu mampu</h2><ol class="bullets">${outcomes.map(x=>`<li>${x}</li>`).join('')}</ol><h3 style="margin-top:1.5rem">Alur produk yang akan dibuat</h3><div class="diagram">${['Pembuka','Menu','Materi','Evaluasi','Penutup'].map((x,i)=>`<div class="diagram-box">${x}</div>${i<4?'<span class="diagram-arrow" aria-hidden="true">→</span>':''}`).join('')}</div></div>`}
-function scene4(){const slides=[{title:'Halo, Selamat Belajar!',desc:'Contoh halaman pembuka presentasi.',buttons:[['Mulai',1]]},{title:'Menu Utama',desc:'Siswa dapat memilih tujuan secara langsung.',buttons:[['Materi',2],['Evaluasi',3],['Home',0]]},{title:'Materi: Hemat Energi',desc:'Matikan lampu saat ruangan tidak dipakai.',buttons:[['Back',1],['Next',3],['Home',1]]},{title:'Evaluasi',desc:'Contoh aktivitas singkat dan tombol kembali.',buttons:[['Back',2],['Home',1],['Penutup',4]]},{title:'Terima Kasih!',desc:'Akhir contoh Course Presentation.',buttons:[['Home',1],['Ulangi',0]]}];let sl=slides[state.demo]||slides[0];
- return `${head(4,'happy')}<div class="split"><section class="card"><div class="status-row"><strong>Mini-demo Course Presentation</strong><span class="chip">Halaman ${state.demo+1} / 5</span></div><div class="mini-slide" aria-live="polite"><span class="kicker">Contoh interaktif</span><h2 class="ct">${sl.title}</h2><p>${sl.desc}</p><div class="mini-controls">${sl.buttons.map(b=>`<button class="btn soft small" data-action="demo" data-value="${b[1]}">${b[0]}</button>`).join('')}</div></div><div class="btn-row" style="margin-top:1rem"><button class="btn outline small" data-action="demo" data-value="0">↺ Ulangi contoh</button><button class="btn soft small" data-action="examples">${ic('library')} Contoh per mata pelajaran (H5P asli)</button></div></section><section class="card"><div class="pill-icon" aria-hidden="true">✧</div><h2 class="ct">Coba alur non-linear</h2><p>Gunakan tombol di dalam contoh untuk berpindah dari pembuka ke menu, materi, evaluasi, lalu penutup.</p><div class="callout">Mini-demo ini tiruan di dalam website. Untuk melihat file Course Presentation asli, buka <strong>Contoh per mata pelajaran</strong>.</div></section></div>`}
+function scene3(){let outcomes=['Menjelaskan fungsi Lumi Education dan Course Presentation.','Membuat project Course Presentation baru.','Menyusun halaman pembuka, menu, materi, evaluasi, dan penutup.','Membuat dan menghubungkan navigasi antarhalaman.','Menambahkan minimal satu elemen interaktif.','Meninjau media melalui preview.'];return `${head(3,'calm')}<div class="card"><h2 class="ct">Setelah mengikuti tutorial, Bapak/Ibu mampu</h2><ol class="bullets">${outcomes.map(x=>`<li>${x}</li>`).join('')}</ol></div>`}
+function scene4(){return `${head(4,'happy')}<section class="card contoh-mapel"><h2 class="ct">Contoh hasil: Course Presentation per mata pelajaran</h2><p>Lihat dulu seperti apa media yang akan Bapak/Ibu buat. Pilih satu contoh, coba tombol dan soalnya, lalu kembali ke sini.</p>${temaCards()}<div class="btn-row" style="margin-top:1rem"><button class="btn outline small" data-action="examples">${ic('library')} Contoh per mata pelajaran (H5P asli)</button><button class="btn outline small" data-action="web-examples">${ic('library')} Contoh lain dari internet</button></div></section>`}
 function scene5(){let count=modules.filter(m=>completed(m.id)).length;return `${head(5)}<div class="blue-banner"><div><div class="kicker">Progres pembelajaran</div><h2>Materi mana yang ingin Anda pelajari hari ini?</h2><p>Pilih materi sesuai kebutuhan. Status setiap materi diperbarui otomatis.</p></div><div class="progress-stat">${count}<span style="font-size:1.4rem;font-weight:400"> / 6</span><small>materi selesai</small></div></div>${moduleCards()}<div class="btn-row" style="margin-top:1.25rem"><button class="btn soft" data-go="6">Mulai dari Materi 1</button><button class="btn outline" data-action="examples">${ic('library')} Contoh per Mapel</button><button class="btn outline" data-go="25">${ic('check')} Produk Saya</button></div>`}
 function scene6(){const tabs=[['Apa itu Lumi?','Lumi Education adalah aplikasi untuk membuat dan menggunakan konten pembelajaran interaktif berbasis H5P. Tersedia sebagai aplikasi laptop (Lumi Desktop) dan lewat browser (Lumi Cloud).'],['Course Presentation','Jenis konten H5P untuk menyusun materi sebagai rangkaian slide yang dapat memuat teks, gambar, tombol navigasi, dan kuis.'],['Contoh hasil','Presentasi dengan pembuka, menu, materi, evaluasi, dan penutup yang dapat dipilih melalui tombol navigasi.']];let i=Number(state.selected||0);if(!tabs[i])i=0;
  return `${head(6,'calm')}<div class="grid-2"><section class="card"><h2 class="ct">Mengenal Lumi dan Course Presentation</h2>${switchTabs(tabs.map(x=>x[0]))}<div class="info-panel" role="tabpanel" aria-live="polite"><strong>${tabs[i][0]}</strong><br>${tabs[i][1]}</div><p class="note">Website ini adalah media belajarnya. Lumi adalah aplikasi tempat Anda membuat produk Course Presentation.</p></section><section class="card"><div class="mini-slide" style="min-height:15rem"><span class="kicker">Contoh presentasi interaktif</span><h2 class="ct">Belajar Sains dengan Ceria</h2><img class="sample-illustration" src="${ART.thumbs[0]}" alt="Ilustrasi contoh tema hutan tropis"><div class="mini-controls"><button class="btn soft small" data-go="4">Lihat mini-demo →</button></div></div></section></div>
@@ -2600,7 +2690,7 @@ document.addEventListener('change',async e=>{if(e.target.id==='workFile'&&e.targ
   catch(err){state.workDraft=null;$('workResult').innerHTML=`<p class="work-err">${safe(err.message||'File tidak dapat dibaca.')}</p>`}syncWork()}
  if(e.target.id==='workSent')syncWork()});
 document.addEventListener('input',e=>{if(e.target.id==='workLink'){const v=e.target.value.trim();if(/^https:\/\/\S+\.\S+/.test(v)){state.workDraft={type:'link',url:v,title:'Media di Lumi Cloud'};persist();$('workResult').innerHTML=workSummary(state.workDraft)}else if(state.workDraft&&state.workDraft.type==='link'){state.workDraft=null;$('workResult').innerHTML=''}syncWork()}});
-function openCert(){const n=doneCount();if(n<6){modal('Sertifikat',`<p>Sertifikat dapat diunduh setelah keenam materi selesai dipelajari.</p><div class="info-panel"><strong>${n} dari 6 materi</strong> sudah selesai.</div><div class="btn-row" style="margin-top:16px"><button class="btn" data-go="5">▦ Buka Menu Utama</button></div>`);return}
+function openCert(){const n=doneCount();if(n<6){modal('Sertifikat',`<p>Sertifikat dapat diunduh setelah keenam materi selesai dipelajari.</p><div class="info-panel"><strong>${n} dari 6 materi</strong> sudah selesai.</div><div class="btn-row" style="margin-top:16px"><button class="btn" data-go="1">▦ Buka Menu Utama</button></div>`);return}
  /* Sertifikat diberikan dari karya (Studio atau berkas Lumi); kode Tes Sumatif disimpan tetapi tidak dipakai */
  if(!state.work){studioCert();return}
  modal('Sertifikat Penyelesaian',`<p>Sertifikat sudah terisi otomatis dari data pendaftaran dan karya Anda. Periksa pratinjaunya, lalu unduh.</p><p class="cert-who">Atas nama <b>${safe(certName())}</b> · <button class="footer-link" data-action="profile">Ubah profil</button></p><p class="cert-side">Halaman depan</p><canvas id="certCanvas" class="cert-canvas" aria-label="Pratinjau sertifikat halaman depan"></canvas><p class="cert-side">Halaman belakang</p><canvas id="certBack" class="cert-canvas" aria-label="Pratinjau sertifikat halaman belakang"></canvas><div class="btn-row" style="margin-top:14px"><button class="btn" data-action="cert-dl">⬇ Unduh Sertifikat (PDF)</button><button class="btn outline" data-action="finish">✓ Tutup pembelajaran</button></div><p class="note">Bila PDF tidak dapat dibuat, sertifikat diunduh sebagai gambar PNG.</p>`);
@@ -2795,7 +2885,6 @@ function decorateScene(){
  const page=ws.querySelector('.page-head[data-mascot]');
  if(page&&(no<6||no>25)){const m=MASCOT[page.dataset.mascot];if(m){page.classList.add('with-mascot');const fig=document.createElement('div');fig.className='page-mascot';const pic=document.createElement('img');pic.src=ART[m[0]];pic.alt='';fig.append(pic);page.append(fig)}}
  const slot=ws.querySelector('[data-sim-slot]');const sim=slot&&getSim(no);if(sim)slot.replaceWith(simNode(sim));
- if(no===4){let gallery=document.createElement('section');gallery.className='example-gallery';gallery.innerHTML='<h2 class="ct">Contoh hasil dari internet</h2><p>Course Presentation sungguhan di situs lain. Klik untuk membukanya di tab baru.</p>'+webExampleCards()+'<details class="local-ex"><summary>Contoh buatan VideaLearn (bisa dibuka tanpa internet)</summary>'+temaCards()+'</details>';ws.querySelector('.scene-nav')?.before(gallery)}
  if(no===5){let card=ws.querySelector('.blue-banner');if(card){const pic=document.createElement('img');pic.src=ART.half;pic.className='banner-mascot';pic.alt='';card.append(pic)}}
  if(no===21){let grid=ws.querySelector('.grid-3');if(grid){const cap=document.createElement('div');cap.className='activity-prompt';cap.innerHTML='<img src="'+ART.point+'" alt=""><div><strong>Pilih jenis aktivitas</strong><p>Setiap pilihan membuka tutorial dan simulasi yang berbeda.</p></div>';grid.before(cap)}}
  const quiz=ws.querySelector('.quiz-panel');if(quiz){const tag=document.createElement('span');tag.className='mascot-quiz-tag';tag.innerHTML='<img src="'+ART.bustThink+'" alt=""><span>Ayo berlatih!</span>';quiz.prepend(tag)}
@@ -2952,7 +3041,7 @@ $('workspace').addEventListener('animationend',e=>{if(e.animationName==='v3in')$
 
 /* ---------- Alur materi: lima tahap yang sama (Pahami, Tonton, Ikuti, Coba, Cek) ---------- */
 const STAGE={pahami:'Pahami',tonton:'Tonton',ikuti:'Ikuti',coba:'Coba',cek:'Cek'};
-const ORDER=[1,2,3,4,5,6,8,11,16,21,24,27];
+const ORDER=[1,2,3,4,6,8,11,16,21,24,27];
 function nextScene(n){const i=ORDER.indexOf(n);return i>=0&&ORDER[i+1]||null}
 function prevScene(n){const i=ORDER.indexOf(n);return i>0?ORDER[i-1]:1}
 /* Nomor bagian lama diarahkan ke tahap yang sesuai di dalam materinya */
@@ -2986,7 +3075,7 @@ function lessonStages(n){const m=moduleOf(n);
   +stageBox('pahami',11,'Struktur presentasi',bodyOf(scene11))
   +[12,13,14].map(k=>topic(k,k,titles[k])).join('')+simScreen(15)+practice(m,15)+quiz(11,11,'Cek pemahaman 1')+quiz(13,13,'Cek pemahaman 2');
  if(n===16)return intro(m,16,['Mengenali fungsi tombol navigasi.','Membuat tombol dan menghubungkannya ke slide tujuan.','Menguji navigasi lewat Preview.'])
-  +stageBox('pahami',16,'Fungsi tombol navigasi',bodyOf(scene16))
+  +stageBox('pahami',16,'Tombol dasar: Home, Next, Back',fungsiTombol(0))+stageBox('pahami',16,'Tombol tujuan: Materi dan Evaluasi',fungsiTombol(1))
   +[17,18,19].map(k=>topic(k,k,titles[k])).join('')+simScreen(20)+practice(m,20)+quiz(16,16,'Cek pemahaman 1')+quiz(19,19,'Cek pemahaman 2');
  if(n===21)return intro(m,21,['Memilih jenis soal yang sesuai.','Menambahkan Multiple Choice, True/False, dan Fill in the Blanks.'])
   +stageBox('pahami',21,'Tiga jenis soal interaktif',infoCards([['Multiple Choice','Memilih satu jawaban yang paling tepat.'],['True/False','Menilai sebuah pernyataan benar atau salah.'],['Fill in the Blanks','Melengkapi bagian kosong pada kalimat.']]))
@@ -2994,7 +3083,7 @@ function lessonStages(n){const m=moduleOf(n);
  return intro(m,24,['Meninjau media dari awal sampai akhir.','Memeriksa kelengkapan produk akhir.'])
   +topic(24,24,titles[24])+simScreen(24)+practice(m,24)+stageBox('coba',25,'Daftar periksa produk akhir',`<section class="card">${checklistBlock(25,checkpoints[25])}</section>`)+quiz(24,24)+stageBox('cek',26,'Media Anda selesai',bodyOf(scene26))}
 const stagesOf=n=>n===6?['pahami','coba','cek']:Object.keys(STAGE);
-function lessonHead(n){const m=moduleOf(n);return `<div class="page-head slim lesson-head"><div class="lh-row"><div><div class="kicker">Materi ${m.id} · ${safe(m.name)}</div><h1 tabindex="-1">${safe(m.name)}</h1></div><ol class="stepper" aria-label="Tahap materi">${stagesOf(n).map((s,i)=>`<li data-s="${s}"><b aria-hidden="true">${i+1}</b>${STAGE[s]}</li>`).join('')}</ol></div></div>`}
+function lessonHead(n){const m=moduleOf(n);return `<div class="page-head slim lesson-head"><div class="lh-row"><div><div class="kicker">Materi ${m.id} · ${safe(m.name)}</div><h1 tabindex="-1">${safe(m.name)}</h1></div><ol class="stepper" aria-label="Tahap materi">${stagesOf(n).map((s,i)=>`<li data-s="${s}"><button type="button" class="step-btn" data-action="stage" data-value="${s}"><b aria-hidden="true">${i+1}</b>${STAGE[s]}</button></li>`).join('')}</ol></div></div>`}
 let pendingAnchor=0;
 function renderLesson(){updateGlobal();const n=state.scene,ws=$('workspace');
  ws.innerHTML=lessonHead(n)+lessonStages(n)+sceneNav(n);decorateScene();paginate();
@@ -3073,7 +3162,7 @@ function openLanding(){if(landingEl)return;stopWelcome();setSidebar(false);
   if(e.target.closest('[data-lp-start]'))startLearning()});
  el.querySelector('[data-lp-start]').focus({preventScroll:true})}
 function startLearning(){landingEl.remove();landingEl=null;$('app').inert=false;
- if(!state.profile){render();$('dfNama')?.focus()}else goto(state.lastLearn>=6?state.lastLearn:1);animateIn(false)}
+ if(!state.profile){render();$('dfNama')?.focus()}else goto(1);animateIn(false)}
 
 /* ---------- Opening page: sekali per sesi ---------- */
 function openingShow(done){const el=document.createElement('div');el.id='opening';
@@ -3111,7 +3200,8 @@ KAMUS.push(['H5P','Konten interaktif','Teknologi untuk membuat konten yang bisa 
  ['.h5p','Berkas project','Berkas hasil menyimpan project di Lumi. Berkas ini bisa dibuka dan diedit lagi.'],
  ['HTML','Halaman web','Format ekspor agar media bisa dibuka siswa lewat browser.']);
 const TERMS={6:['H5P','Course Presentation','Slide','Preview'],8:['Content type','Title','Save','.h5p'],11:['Slide','Add slide (+)','Text','Done'],16:['Go to slide','Slide number','Label','Preview'],21:['Multiple Choice','True/False','Fill in the Blanks','Correct'],24:['Preview','Export','HTML','.h5p']};
-function termStage(n){const list=TERMS[n].map(t=>KAMUS.find(k=>k[0]===t||k[0].replace(/\s*\([^)]*\)$/,'')===t)).filter(Boolean);
+/* Revisi dosen 3 Des: layar "Istilah di materi ini" dihapus (penjelasan sudah ada di video); daftar lengkap tetap di menu Kamus. */
+function termStage(n){return '';const list=TERMS[n].map(t=>KAMUS.find(k=>k[0]===t||k[0].replace(/\s*\([^)]*\)$/,'')===t)).filter(Boolean);
  return stageBox('pahami',n,'Istilah di materi ini',`<div class="term-grid">${list.map(k=>`<div class="term-card"><strong>${safe(k[0])}</strong><span>${safe(k[1])}</span><p>${safe(k[2])}</p></div>`).join('')}</div><p class="term-hint">Di layar lain, kata bergaris putus-putus bisa diketuk untuk melihat artinya. Daftar lengkap ada di menu Kamus Menu.</p>`)}
 
 /* ---------- 2. Bantuan tepat di langkah yang sering membingungkan ---------- */
@@ -3218,7 +3308,7 @@ document.addEventListener('keydown',e=>{if(e.ctrlKey||e.altKey||e.metaKey||$('mo
 /* ---------- Penutup: pembelajaran ditandai selesai setelah enam materi dan sertifikat tersedia ---------- */
 function tanggalID(iso){return new Date(iso).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})}
 function finishTraining(){const done=doneCount();
- if(done<6||!state.work){modal('Belum bisa ditandai selesai',`<p>Pembelajaran ditandai selesai setelah keenam materi dipelajari dan sertifikat tersedia.</p><ul class="st-issues">${done<6?`<li>${done} dari 6 materi sudah selesai.</li>`:''}${state.work?'':'<li>Sertifikat belum tersedia karena karya Anda belum tercatat.</li>'}</ul><div class="btn-row" style="margin-top:16px">${done<6?'<button type="button" class="btn" data-go="5">Buka Menu Materi</button>':'<button type="button" class="btn" data-action="cert">Sertifikat</button>'}</div>`);return}
+ if(done<6||!state.work){modal('Belum bisa ditandai selesai',`<p>Pembelajaran ditandai selesai setelah keenam materi dipelajari dan sertifikat tersedia.</p><ul class="st-issues">${done<6?`<li>${done} dari 6 materi sudah selesai.</li>`:''}${state.work?'':'<li>Sertifikat belum tersedia karena karya Anda belum tercatat.</li>'}</ul><div class="btn-row" style="margin-top:16px">${done<6?'<button type="button" class="btn" data-go="1">Ke Beranda</button>':'<button type="button" class="btn" data-action="cert">Sertifikat</button>'}</div>`);return}
  state.finishedAt=state.finishedAt||new Date().toISOString();persist();
  modal('Pembelajaran selesai',`<img src="${ART.done}" alt=""><p class="tamat-nama">Selamat, <b>${safe(certName())}</b></p><p>Anda menyelesaikan pelatihan pada ${tanggalID(state.finishedAt)}.</p>
  <ul class="tamat-chips"><li>${done} dari 6 materi</li><li>Sertifikat tersedia</li><li>6 JP</li></ul><p class="tamat-note">Halaman ini boleh ditutup. Kemajuan dan karya tersimpan di perangkat ini.</p>
@@ -3237,11 +3327,80 @@ const EX_ART=`<svg class="ex-art" viewBox="0 0 240 160" role="img" aria-label="I
 <rect x="66" y="84" width="86" height="52" fill="#fff3da"/><path d="M56 88 109 48l53 40Z" fill="#e8705a"/>
 <path d="M115 60l30 22h-24l-22-17Z" fill="#33508f"/><path d="M110 63l24 18M122 62l15 11" stroke="#9cc0ff" stroke-width="1.5"/>
 <rect x="100" y="106" width="19" height="30" rx="2" fill="#8a5a3c"/><rect x="74" y="98" width="18" height="16" rx="2" fill="#ffd75e"/><rect x="127" y="98" width="18" height="16" rx="2" fill="#9ed2f5"/></svg>`;
+/* Revisi dosen: "Fungsi tombol" dijadikan 2 slide: tombol dasar (Home/Next/Back) dan tombol tujuan (Materi/Evaluasi) */
+const NAV_FN=[['Home','Kembali ke menu utama.'],['Next','Berpindah ke halaman berikutnya.'],['Back','Berpindah ke halaman sebelumnya.'],['Materi','Membuka halaman materi yang dituju.'],['Evaluasi','Menuju halaman evaluasi.']];
+function fungsiTombol(part){const lo=part?3:0,hi=part?5:3,sel=Number(state.selected||0),i=sel>=lo&&sel<hi?sel:lo;
+ const btns=NAV_FN.slice(lo,hi).map((x,k)=>`<button aria-pressed="${i===lo+k}" class="${i===lo+k?'selected':''}" data-action="select" data-value="${lo+k}">${x[0]}</button>`).join('');
+ const demo=part?exMenu(i):exSlide(i);
+ return `<div class="grid-2"><section class="card"><h2 class="ct">${part?'Tombol yang menuju bagian lain':'Tombol untuk berpindah slide'}</h2><div class="navigator" role="group" aria-label="Jenis tombol">${btns}</div><div class="agent-tip"><img src="${ART.point}" alt=""><div class="info-panel" aria-live="polite"><strong>${NAV_FN[i][0]}:</strong> ${NAV_FN[i][1]}</div></div></section><section class="card">${demo}</section></div>`}
+function exMenu(i){return `<figure class="ex-slide"><figcaption class="ex-tag">Contoh slide Menu Utama</figcaption><div class="ex-page"><div class="ex-head"><span>IPAS Kelas 4 · Hemat Energi</span><span>Slide 2</span></div>
+ <div class="ex-body"><div><div class="ex-title">Menu Utama</div><ul><li>Materi: isi pelajaran.</li><li>Evaluasi: soal latihan.</li></ul></div>${EX_ART}</div>
+ <div class="ex-nav" role="group" aria-label="Tombol menu contoh">${['Materi','Evaluasi'].map((b,k)=>`<button type="button" aria-pressed="${i===3+k}" data-action="select" data-value="${3+k}">${b}</button>`).join('')}</div></div>
+ <p class="ex-note">Tombol menu menuju slide tujuannya. Coba tekan salah satu.</p></figure>`}
 function exSlide(i){const names=['Home','Next','Back'];
  return `<figure class="ex-slide"><figcaption class="ex-tag">Contoh slide</figcaption><div class="ex-page"><div class="ex-head"><span>IPAS Kelas 4 · Hemat Energi</span><span>Slide 3</span></div>
  <div class="ex-body"><div><div class="ex-title">Hemat Energi di Rumah</div><ul><li>Matikan lampu saat ruangan terang.</li><li>Cabut pengisi daya yang tidak dipakai.</li></ul></div>${EX_ART}</div>
  <div class="ex-nav" role="group" aria-label="Tombol navigasi contoh">${['Home','Back','Next'].map(b=>{const v=names.indexOf(b);return `<button type="button" aria-pressed="${i===v}" data-action="select" data-value="${v}">${b}</button>`}).join('')}</div></div>
  <p class="ex-note">Tombol navigasi biasanya ditaruh di bagian bawah slide. Coba tekan salah satu.</p></figure>`}
+
+
+/* ===== Revisi Bu Lisda (4 Des 2026) ===== */
+/* ---------- Penanda tahap bisa dipencet untuk kembali; maju tetap lewat Lanjut ---------- */
+document.addEventListener('click',e=>{const t=e.target.closest?.('.stepper [data-action="stage"]');if(!t)return;
+ const us=pageUnits(),k=PAGE.groups.findIndex(g=>g.some(x=>us[x]&&us[x].dataset.stage===t.dataset.value));
+ if(k>state.screen){e.preventDefault();e.stopImmediatePropagation();notify('Selesaikan tahap ini dulu dengan tombol Lanjut.')}},true);
+
+/* ---------- Layar pengantar ("Selanjutnya ...") di awal setiap tahap ---------- */
+const BRIDGE={
+ tonton:['Tonton videonya','play','Selanjutnya Bapak/Ibu akan menonton video rekaman layar Lumi.','Tontonlah sampai selesai dan perhatikan bagian yang diklik. Video boleh diputar ulang, dan bab video bisa dipilih.'],
+ ikuti:['Ikuti langkah-langkahnya','list','Selanjutnya Bapak/Ibu akan mengikuti langkah demi langkah.','Ikutilah satu gambar untuk satu tindakan sambil membuka Lumi di laptop Anda. Kerjakanlah dengan tenang, lalu tekan Langkah berikutnya.'],
+ sim:['Latihan simulasi','pointer','Selanjutnya Bapak/Ibu akan berlatih lewat simulasi.','Ini simulasi di dalam website, bukan Lumi yang asli, jadi aman untuk mencoba. Kerjakanlah semua tugasnya sampai selesai, baru tombol Lanjut aktif.'],
+ praktik:['Praktik di Lumi asli','laptop','Selanjutnya Bapak/Ibu akan praktik di Lumi yang asli.','Simulasi sudah selesai. Sekarang buka Lumi di laptop Anda dan kerjakanlah dengan project Anda sendiri, lalu cocokkan dengan daftar yang tampil.'],
+ daftar:['Daftar periksa produk akhir','check','Selanjutnya Bapak/Ibu akan memeriksa produk akhir.','Periksalah satu per satu dan centang yang sudah sesuai pada media Anda.'],
+ cek:['Jawab soal','help','Selanjutnya Bapak/Ibu akan menjawab soal.','Pahamilah kasus yang diberikan, lalu jawablah soalnya. Umpan balik langsung muncul setelah Anda memilih.']};
+function bridgeUnit(kind,stage,from){const b=BRIDGE[kind];
+ return `<section class="stage solo-part bridge b-${kind}" data-stage="${stage}" data-from="${from}" data-title="Selanjutnya: ${b[0]}"><div class="bridge-card"><span class="bridge-badge">${kind==='sim'?'SIMULASI':kind==='praktik'?'LUMI ASLI':STAGE[stage].toUpperCase()}</span><div class="bridge-ic" aria-hidden="true">${ic(b[1])}</div><h2>Selanjutnya: ${b[0]}</h2><p class="bridge-lead">${b[2]}</p><p>${b[3]}</p></div></section>`}
+const lessonStagesLisda=lessonStages;
+lessonStages=function(n){return editHTML(lessonStagesLisda(n),t=>{
+ const units=[...t.querySelectorAll('.stage')];let prev='';
+ units.forEach(u=>{const s=u.dataset.stage;let kind='';
+  if(u.querySelector('[data-sim-slot]'))kind='sim';
+  else if(u.querySelector('.practice'))kind='praktik';
+  else if(u.dataset.title==='Daftar periksa produk akhir')kind='daftar';
+  else if(s!==prev&&(s==='tonton'||s==='ikuti'||s==='cek'))kind=s;
+  if(s!==prev||kind)prev=s;
+  if(kind&&BRIDGE[kind])u.insertAdjacentHTML('beforebegin',bridgeUnit(kind,s,u.dataset.from))})})};
+
+/* ---------- Tombol Lanjut: langkah berikutnya atau lanjut ke tahap lain ---------- */
+function lanjutLabel(){if(!LESSON[state.scene]||state.view==='test')return;const nx=$('navNext');if(!nx)return;
+ const us=pageUnits(),g=PAGE.groups,i=state.screen;if(!g[i+1])return;
+ const cur=g[i].map(k=>us[k]).find(x=>x&&x.dataset.stage),nxt=g[i+1].map(k=>us[k]).find(x=>x&&x.dataset.stage);if(!cur||!nxt)return;
+ let lbl='';if(cur.matches('.shot-card')&&nxt.matches('.shot-card'))lbl='Langkah berikutnya';else if(cur.dataset.stage!==nxt.dataset.stage)lbl='Lanjut ke '+STAGE[nxt.dataset.stage];
+ if(lbl){nx.innerHTML=lbl+' →';nx.setAttribute('aria-label',lbl)}}
+const showScreenLisda=showScreen;
+showScreen=function(i,moved){showScreenLisda(i,moved);lanjutLabel()};
+
+/* ---------- Tombol Beranda di bilah atas ---------- */
+document.querySelector('.statusbar .global-progress')?.insertAdjacentHTML('beforebegin',`<button type="button" class="tb-home" data-go="1" aria-label="Ke Beranda">${ic('home')}<span>Beranda</span></button>`);
+
+/* ---------- Beranda: sampai mana belajar, cara belajar, dan Produk saya ---------- */
+const scene1Lisda=scene1;
+function produkSaya(){const w=state.work;
+ if(!w)return `<p class="vp-kosong">Belum ada karya. Setelah materi selesai, buat karya di Studio atau unggah karya dari Lumi. Karya yang tercatat tampil di sini.</p><div class="btn-row"><button type="button" class="btn small" data-action="studio">Buat karya</button></div>`;
+ const judul=safe(w.title||w.file||'Karya Anda'),tgl=w.sentAt?` · ${tanggalID(w.sentAt)}`:'';
+ const jenis=w.type==='link'?'Tautan Lumi Cloud':w.type==='file'?'Berkas .h5p':'Dibuat di Studio VideaLearn';
+ return `<div class="vp-karya"><strong>${judul}</strong><span>${jenis}${tgl}</span></div><div class="btn-row">${w.type==='link'&&/^https:\/\//.test(w.url||'')?`<a class="btn small" href="${safe(w.url)}" target="_blank" rel="noopener noreferrer">Buka karya ${ic('external')}</a>`:''}${w.type==='studio'?'<button type="button" class="btn small" data-action="studio">Buka di Studio</button>':''}<button type="button" class="btn outline small" data-action="cert">${ic('award')} Sertifikat</button></div>`}
+scene1=function(){const n=doneCount(),words=['Belum mulai','Baru mulai','Baru mulai','Setengah jalan','Lebih dari setengah','Hampir selesai','Selesai'],pct=Math.round(n/6*100);
+ const hello=scene1Lisda().replace(/\s*<div class="v3-mods">[\s\S]*$/,'');
+ const chips=modules.map(m=>{const st=modStatus(m);return `<button type="button" class="vp-chip is-${st}" data-go="${modTarget(m)}" title="${safe(m.name)} · ${STATUS[st][1]}" aria-label="Materi ${m.id}, ${safe(m.name)}, ${STATUS[st][1]}">${st==='done'?ic('check'):m.id}</button>`}).join('');
+ return hello+`<div class="v3-info"><section class="v3-progress" aria-label="Kemajuan belajar"><h2>Sampai mana belajar</h2><p class="vp-big"><b>${n}</b> dari 6 materi selesai</p><div class="vp-bar" role="progressbar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="${n}"><i style="width:${pct}%"></i></div><p class="vp-note">${words[n]} · ${pct}%</p><div class="vp-chips">${chips}</div></section>
+ <section class="v3-cara" aria-label="Cara belajar"><h2>Cara belajar</h2><ol><li><b>Pahami</b> tujuan materi.</li><li><b>Tonton</b> videonya sampai selesai.</li><li><b>Ikuti</b> langkahnya di Lumi Anda.</li><li><b>Coba</b> lewat simulasi, lalu praktik.</li><li><b>Jawab</b> soal untuk mengecek.</li></ol></section>
+ <section class="v3-produk" aria-label="Produk saya"><h2>Produk saya</h2>${produkSaya()}</section></div>`};
+
+/* ---------- Buka Studio: pilih Studio di website ini atau Lumi langsung ---------- */
+document.addEventListener('click',e=>{const b=e.target.closest?.('[data-action="studio"]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();
+ modal('Buat karya di mana?',`<div class="pilih-studio"><div class="ps-opt"><h3>Studio di website ini</h3><p>Paling mudah: susun presentasi langsung di sini, coba sebagai siswa, lalu unduh berkasnya.</p><button type="button" class="btn" data-studio-pilih="web">Studio di website ini</button></div><div class="ps-opt"><h3>Lumi langsung</h3><p>Buat di aplikasi Lumi seperti yang Anda pelajari. Setelah selesai, catat karyanya lewat unggah berkas .h5p atau tautan.</p><a class="btn outline" href="https://lumi.education/" target="_blank" rel="noopener noreferrer">Buka situs Lumi ${ic('external')}</a><button type="button" class="btn outline" data-action="work-edit">Catat karya dari Lumi</button></div></div>`)},true);
+document.addEventListener('click',e=>{if(e.target.closest?.('[data-studio-pilih="web"]')){hideModal(true);openStudio()}});
 /* Studio: data karya. Semua operasi menghasilkan Project baru (yang lama tidak diubah),
    sehingga riwayat "Urungkan" cukup menyimpan karya sebelumnya.
    Project {title, slides:[{name,bg,elements:[{type,x,y,w,h,...}]}], triedAt, downloadedAt} */
@@ -3808,12 +3967,10 @@ function studioClose() {
   if (!ST.el) return;
   closeGuide(true); closePreview(); studioFlush(); ST.el.remove(); ST.el = null; $('app').inert = false; document.title = ST.title; updateGlobal();
 }
-/* Tombol Kembali di Studio menuju layar "Karya Anda" di Penutup */
+/* Tombol Kembali di Studio selalu menuju Beranda (revisi Bu Lisda, 4 Des 2026) */
 function studioBack() {
   studioClose(); if (!state.profile) return;
-  goto(27);
-  const units = pageUnits(), k = PAGE.groups.findIndex(g => g.some(i => units[i] && (units[i].matches('.cta-karya') || units[i].querySelector('.cta-karya'))));
-  if (k >= 0) showScreen(k, true);
+  goto(1);
 }
 function studioStart() {
   ST.el.innerHTML = `<div class="st-start"><img src="${ART.bustCalm}" alt=""><h1 tabindex="-1">Buat karya Anda di Studio</h1>
