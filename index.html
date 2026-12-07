@@ -1978,6 +1978,18 @@ html[style*="font-size: 130%"] .st-body{grid-template-columns:9.5rem minmax(0,1f
  .vp-big b{font-size:2.6rem}
  .vp-chip{width:2.5rem;height:2.5rem}
 }
+/* Revisi 7 Des: layar HP/tablet kecil: tulisan lebih besar, sapaan Beranda besar, kredit di bawah Beranda dihapus */
+@media(max-width:900px){
+ .stage .ov{padding:1.5rem 1.4rem;min-height:0}
+ .stage .ov-lead{font-size:clamp(1.45rem,5.2vw,1.9rem)}
+ .stage .ov-k{font-size:1.2rem}
+ .stage .ov-list{font-size:clamp(1.2rem,4.4vw,1.5rem);gap:.9rem}
+ .stage .ov-list li span{width:2.3rem;height:2.3rem}
+ .v3-hello h1{font-size:clamp(2rem,8vw,3rem)}
+ .v3-hello p{font-size:clamp(1.15rem,4.2vw,1.45rem);line-height:1.5}
+ .v3-hello .v3-pill{font-size:1rem}
+ .v3-hello .credits-unit{display:none}
+}
 
 </style>
 
