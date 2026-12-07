@@ -2043,6 +2043,15 @@ html[style*="font-size: 130%"] .st-body{grid-template-columns:9.5rem minmax(0,1f
  .v3-info p,.v3-info li{font-size:1.18rem}
  .vp-big b{font-size:2.8rem}
 }
+/* Layar lebar dengan tinggi 880-999px: isi kartu ikut besar */
+@media(min-width:1500px) and (min-height:880px) and (max-height:999px){
+ .v3-info{min-height:calc(100dvh - 35rem)}
+ .v3-info h2{font-size:1.75rem}
+ .v3-info p,.v3-info li{font-size:1.4rem;line-height:1.5}
+ .vp-big{font-size:1.45rem!important}.vp-big b{font-size:3.4rem}
+ .vp-chip{width:3rem;height:3rem;font-size:1.2rem}
+ .vp-note{font-size:1.25rem!important}
+}
 
 </style>
 
