@@ -2016,6 +2016,33 @@ html[style*="font-size: 130%"] .st-body{grid-template-columns:9.5rem minmax(0,1f
  .vp-big b{font-size:1.8rem}
  .vp-chip{width:2.1rem;height:2.1rem;font-size:.95rem}
 }
+/* Layar besar: kartu info memenuhi ruang, tulisan besar */
+@media(min-width:1500px) and (min-height:1000px){
+ .v3-hello{padding:1.6rem 2.4rem}
+ .v3-hello h1{font-size:clamp(2.4rem,3vw,3.2rem)}
+ .v3-hello p{font-size:1.25rem}
+ .v3-info{gap:1.6rem;margin-top:1.4rem;min-height:calc(100dvh - 37rem)}
+ .v3-info section{padding:2rem 2.2rem;gap:1rem;align-content:start}
+ .v3-info h2{font-size:1.9rem}
+ .v3-info p,.v3-info li{font-size:1.5rem;line-height:1.55}
+ .vp-big{font-size:1.6rem!important}.vp-big b{font-size:3.6rem}
+ .vp-chip{width:3.4rem;height:3.4rem;font-size:1.3rem}
+ .vp-note{font-size:1.3rem!important}
+}
+/* Layar sedang-tinggi (sekitar 900px): sedikit lebih besar */
+@media(min-width:1100px) and (min-height:880px) and (max-height:999px){
+ .v3-info{min-height:calc(100dvh - 34rem)}
+ .v3-info section{align-content:start}
+ .v3-info h2{font-size:1.5rem}
+ .v3-info p,.v3-info li{font-size:1.25rem}
+ .vp-big b{font-size:3rem}
+}
+@media(min-width:1100px) and (min-height:800px) and (max-height:879px){
+ .v3-info{min-height:calc(100dvh - 35rem)}
+ .v3-info h2{font-size:1.4rem}
+ .v3-info p,.v3-info li{font-size:1.18rem}
+ .vp-big b{font-size:2.8rem}
+}
 
 </style>
 
