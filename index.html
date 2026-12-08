@@ -2763,6 +2763,24 @@ function drawCertBack(cv){const W=1754,H=1240;cv.width=W;cv.height=H;const c=cv.
 /* Hasil kerja guru sebelum sertifikat: file .h5p (diperiksa di browser, tidak diunggah ke mana pun) atau link,
    lalu dikirim lewat Google Form tim. Isi alamat form di bawah. */
 const GFORM_URL='';
+/* Setor karya ke tim pengembang (Cloudflare Worker videalearn-setor). Kosong = fitur mati, situs tetap sepenuhnya offline. */
+const SETOR_URL='',SETOR_DRIVE_URL='https://script.google.com/macros/s/AKfycbx2i5IX0JwRBlRzqaV3g1sNwSZyLlU0NzcaZDg1gr6u7I5HSIWxD8y9XmTgpeXBsvC6JA/exec',SETOR_KEY='AGxE98EhnQcOJc-SO8JDSkH_wL4F6rQC';
+const SETOR_ON=!!(SETOR_URL||SETOR_DRIVE_URL);
+let karyaFile=null;
+const SETOR_NOTE='Dengan melanjutkan, nama, gelar, sekolah, email, dan berkas karya Anda dikirim ke tim pengembang VideaLearn (UNJ) untuk penilaian tugas. Data tidak dibagikan ke pihak lain.';
+async function kirimKarya(w,blob){if(!SETOR_ON||!w)return true;const p=state.profile||{},fd=new FormData();
+ [['nama',p.nama],['gelar',p.gelar],['sekolah',p.sekolah],['email',p.email],['jenis',w.type],['judul',w.title||w.file||''],['slides',w.slides],['nav',w.nav],['quiz',w.quiz]].forEach(([k,v])=>fd.append(k,v==null?'':v));
+ if(blob)fd.append('berkas',blob,w.file||((w.title||'karya')+'.h5p'));else if(w.type==='link')fd.append('link',w.url);
+ try{if(SETOR_DRIVE_URL){const o={key:SETOR_KEY};for(const [k,v] of fd.entries())if(typeof v==='string')o[k]=v;
+   if(blob)o.berkas=await new Promise((ok,no)=>{const fr=new FileReader();fr.onload=()=>ok(String(fr.result).split(',')[1]||'');fr.onerror=no;fr.readAsDataURL(blob)});
+   o.namaBerkas=w.file||((w.title||'karya')+'.h5p');
+   const r=await fetch(SETOR_DRIVE_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)});const j=await r.json();if(!j.ok)throw new Error(j.error||'gagal')}
+  else{const r=await fetch(SETOR_URL+'/api/karya',{method:'POST',body:fd});if(!r.ok)throw new Error(r.status)}
+  if(state.work){state.work.setor=new Date().toISOString();persist()}notify('Karya Anda sudah diterima tim pengembang.');return true}
+ catch{if(state.work){state.work.setor=0;persist()}notify('Karya belum terkirim ke tim (mungkin tidak ada internet). Sertifikat tetap bisa diunduh; kirim ulang dari jendela sertifikat.');return false}}
+async function kirimUlang(){const w=state.work;if(!w)return;let blob=null;
+ if(w.type==='studio')blob=await studioBlob();else if(w.type==='file'){blob=karyaFile;if(!blob){notify('Pilih lagi file .h5p Anda untuk dikirim ulang.');openWork();return}}
+ if(await kirimKarya(w,blob))openCert()}
 async function readH5P(file){const buf=new Uint8Array(await file.arrayBuffer()),dv=new DataView(buf.buffer);
  let e=buf.length-22;while(e>=0&&dv.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw new Error('File bukan paket .h5p yang valid.');
  const n=dv.getUint16(e+10,true),files={};let off=dv.getUint32(e+16,true);const td=new TextDecoder();
@@ -2782,23 +2800,24 @@ function workSummary(w){if(!w)return '';if(w.type==='link')return `<div class="w
 function openWork(){const w=state.workDraft||null;
  modal(GFORM_URL?'Kirim hasil kerja':'Pilih karya Anda',`<p>Langkah terakhir sebelum sertifikat: sertakan media Course Presentation buatan Anda sendiri.</p>
  <ol class="work-steps"><li><b>Pilih karya Anda</b><div class="work-pick"><label class="btn outline small" for="workFile">${ic('library')} Pilih file .h5p</label><input id="workFile" type="file" accept=".h5p" class="sr-only"><span class="work-or">atau</span><input id="workLink" class="kamus-search" type="url" inputmode="url" placeholder="Tempel link media dari Lumi Cloud (https://…)" aria-label="Link media" value="${w&&w.type==='link'?safe(w.url):''}"></div>
-  <p class="note">File diperiksa di browser ini saja dan tidak diunggah ke mana pun oleh VideaLearn.</p><div id="workResult" aria-live="polite">${workSummary(w)}</div></li>
+  <p class="note">${SETOR_ON?'File diperiksa di browser ini, lalu dikirim ke tim pengembang setelah Anda menyetujui di bawah.':'File diperiksa di browser ini saja dan tidak diunggah ke mana pun oleh VideaLearn.'}</p><div id="workResult" aria-live="polite">${workSummary(w)}</div></li>
  ${GFORM_URL?` <li><b>Kirim lewat Google Form</b><p>Unggah file atau tempel link yang sama di formulir tim pengembang.</p><a class="btn small" href="${safe(GFORM_URL)}" target="_blank" rel="noopener">Buka Google Form ${ic('external')}</a></li>
- <li><b>Konfirmasi</b><label class="checkrow work-confirm"><input type="checkbox" id="workSent"><span>Saya sudah mengirim hasil kerja saya melalui Google Form.</span></label></li>`:''}</ol>
+ <li><b>Konfirmasi</b><label class="checkrow work-confirm"><input type="checkbox" id="workSent"><span>Saya sudah mengirim hasil kerja saya melalui Google Form.</span></label></li>`:''}
+ ${SETOR_ON?`<li><b>Kirim ke tim pengembang</b><label class="checkrow work-confirm"><input type="checkbox" id="workConsent"><span>${SETOR_NOTE}</span></label></li>`:''}</ol>
  <div class="btn-row"><button class="btn" id="workDone" data-action="work-done" disabled>Lanjut ke sertifikat</button></div>`);syncWork()}
 /* Batas paling dasar: Course Presentation berisi dengan minimal satu tombol atau soal. Konfirmasi kirim hanya bila tautan formulir ada. */
 const workOk=w=>!!w&&(w.type==='link'||(w.cp&&w.slides>0&&w.nav+w.quiz>0));
-function syncWork(){const b=$('workDone');if(!b)return;b.disabled=!(workOk(state.workDraft)&&(!GFORM_URL||$('workSent').checked))}
+function syncWork(){const b=$('workDone');if(!b)return;b.disabled=!(workOk(state.workDraft)&&(!GFORM_URL||$('workSent').checked)&&(!SETOR_ON||$('workConsent').checked))}
 document.addEventListener('change',async e=>{if(e.target.id==='workFile'&&e.target.files[0]){const f=e.target.files[0];$('workResult').innerHTML='<p class="note">Memeriksa file…</p>';
-  try{const {meta,content}=await readH5P(f);const c=checkWork(meta,content);state.workDraft={type:'file',file:f.name,...c};persist();
+  try{const {meta,content}=await readH5P(f);const c=checkWork(meta,content);karyaFile=f;state.workDraft={type:'file',file:f.name,...c};persist();
    $('workResult').innerHTML=workSummary(state.workDraft)+(workOk(state.workDraft)?'':`<p class="work-err">${c.cp?'Karya ini belum punya tombol atau soal. Tambahkan dulu, lalu pilih berkasnya lagi.':'File ini bukan Course Presentation. Pilih file hasil latihan Anda.'}</p>`)}
   catch(err){state.workDraft=null;$('workResult').innerHTML=`<p class="work-err">${safe(err.message||'File tidak dapat dibaca.')}</p>`}syncWork()}
- if(e.target.id==='workSent')syncWork()});
+ if(e.target.id==='workSent'||e.target.id==='workConsent')syncWork()});
 document.addEventListener('input',e=>{if(e.target.id==='workLink'){const v=e.target.value.trim();if(/^https:\/\/\S+\.\S+/.test(v)){state.workDraft={type:'link',url:v,title:'Media di Lumi Cloud'};persist();$('workResult').innerHTML=workSummary(state.workDraft)}else if(state.workDraft&&state.workDraft.type==='link'){state.workDraft=null;$('workResult').innerHTML=''}syncWork()}});
 function openCert(){const n=doneCount();if(n<6){modal('Sertifikat',`<p>Sertifikat dapat diunduh setelah keenam materi selesai dipelajari.</p><div class="info-panel"><strong>${n} dari 6 materi</strong> sudah selesai.</div><div class="btn-row" style="margin-top:16px"><button class="btn" data-go="1">▦ Buka Menu Utama</button></div>`);return}
  /* Sertifikat diberikan dari karya (Studio atau berkas Lumi); kode Tes Sumatif disimpan tetapi tidak dipakai */
  if(!state.work){studioCert();return}
- modal('Sertifikat Penyelesaian',`<p>Sertifikat sudah terisi otomatis dari data pendaftaran dan karya Anda. Periksa pratinjaunya, lalu unduh.</p><p class="cert-who">Atas nama <b>${safe(certName())}</b> · <button class="footer-link" data-action="profile">Ubah profil</button></p><p class="cert-side">Halaman depan</p><canvas id="certCanvas" class="cert-canvas" aria-label="Pratinjau sertifikat halaman depan"></canvas><p class="cert-side">Halaman belakang</p><canvas id="certBack" class="cert-canvas" aria-label="Pratinjau sertifikat halaman belakang"></canvas><div class="btn-row" style="margin-top:14px"><button class="btn" data-action="cert-dl">⬇ Unduh Sertifikat (PDF)</button><button class="btn outline" data-action="finish">✓ Tutup pembelajaran</button></div><p class="note">Bila PDF tidak dapat dibuat, sertifikat diunduh sebagai gambar PNG.</p>`);
+ modal('Sertifikat Penyelesaian',`<p>Sertifikat sudah terisi otomatis dari data pendaftaran dan karya Anda. Periksa pratinjaunya, lalu unduh.</p><p class="cert-who">Atas nama <b>${safe(certName())}</b> · <button class="footer-link" data-action="profile">Ubah profil</button></p><p class="cert-side">Halaman depan</p><canvas id="certCanvas" class="cert-canvas" aria-label="Pratinjau sertifikat halaman depan"></canvas><p class="cert-side">Halaman belakang</p><canvas id="certBack" class="cert-canvas" aria-label="Pratinjau sertifikat halaman belakang"></canvas><div class="btn-row" style="margin-top:14px"><button class="btn" data-action="cert-dl">⬇ Unduh Sertifikat (PDF)</button><button class="btn outline" data-action="finish">✓ Tutup pembelajaran</button></div><p class="note">Bila PDF tidak dapat dibuat, sertifikat diunduh sebagai gambar PNG.</p>${SETOR_ON&&!state.work.setor?'<p class="note">Karya Anda belum terkirim ke tim pengembang. <button class="footer-link" data-action="setor-retry">Kirim ulang</button></p>':''}`);
  const cv=$('certCanvas');drawCert(cv);if(!certArt.complete)certArt.onload=()=>drawCert(cv);if(document.fonts)document.fonts.ready.then(()=>drawCert(cv))}
 async function saveFile(filename,blob,label='Sertifikat'){
  if(window.claude&&typeof window.claude.use==='function'){let d=null;try{d=await window.claude.use('downloads')}catch(e){}
@@ -3050,7 +3069,9 @@ function handleAction(el){let action=el.dataset.action,val=el.dataset.value;
  case 'test':openTest();break;
  case 'web-examples':openWebExamples();break;
  case 'profile':openProfile();break;
- case 'work-done':state.work={...state.workDraft,sentAt:new Date().toISOString()};persist();notify('Hasil kerja tercatat.');openCert();break;
+ case 'work-done':state.work={...state.workDraft,sentAt:new Date().toISOString()};persist();notify('Hasil kerja tercatat.');kirimKarya(state.work,state.work.type==='file'?karyaFile:null);openCert();break;
+ case 'setor-studio':setorStudio();break;
+ case 'setor-retry':kirimUlang();break;
  case 'work-edit':openWork();break;
  case 'embed-local':state.embedOff=true;persist();reopenExample&&reopenExample();break;
  case 'embed-cloud':state.embedOff=false;persist();reopenExample&&reopenExample();break;
@@ -3533,7 +3554,7 @@ const KW_RE=new RegExp('(?<![\w/])('+KW.map(k=>k.replace(/[.*+?^${}()|[\]\\/]/g,
 function highlightKeywords(){
  const KWG=new RegExp(KW_RE.source,'g');
  document.querySelectorAll('#workspace .stage p,#workspace .stage li,#workspace .stage dd').forEach(el=>{
-  if(el.closest('.quiz,.refs,[data-sim-slot],button,.btn,figure,.ref-list')||el.querySelector('.kw'))return;
+  if(el.closest('.quiz,.ov-list,.refs,[data-sim-slot],button,.btn,figure,.ref-list')||el.querySelector('.kw'))return;
   const used=new Set();let again=true;
   while(again){again=false;const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let node;
    while((node=w.nextNode())){
@@ -4352,8 +4373,28 @@ async function studioCert() {
   const els = ST.p.slides.flatMap(s => s.elements.filter(e => !elementProblem(e, ST.p.slides.length)));
   state.workDraft = { type: 'studio', title: ST.p.title.trim(), cp: true, slides: ST.p.slides.length, nav: els.filter(e => e.type === 'button').length, quiz: els.filter(e => ['mc', 'tf', 'blanks'].includes(e.type)).length };
   if (GFORM_URL) { persist(); openWork(); return; }
+  if (SETOR_ON) {
+    persist();
+    modal('Kirim karya ke tim', `<p>Karya Anda <b>${safe(state.workDraft.title)}</b> siap. Sebelum sertifikat dibuka, karya ini dikirim ke tim pengembang.</p>
+    <label class="checkrow work-confirm"><input type="checkbox" id="setorOk"><span>${SETOR_NOTE}</span></label>
+    <div class="btn-row" style="margin-top:16px"><button type="button" class="btn" id="setorGo" data-action="setor-studio" disabled>Kirim dan buka sertifikat</button></div>`);
+    return;
+  }
   state.work = Object.assign({}, state.workDraft, { sentAt: new Date().toISOString() }); persist(); openCert();
 }
+/* Berkas .h5p dari karya di Studio, dibuat ulang agar sama dengan hasil Unduh */
+async function studioBlob() {
+  await studioLoad();
+  return new Blob([await buildH5P(ST.p, await loadLibrary())], { type: 'application/zip' });
+}
+async function setorStudio() {
+  state.work = Object.assign({}, state.workDraft, { sentAt: new Date().toISOString() }); persist();
+  let blob = null;
+  try { blob = await studioBlob(); } catch (err) { notify('Berkas karya belum bisa disiapkan untuk dikirim.'); }
+  if (blob) kirimKarya(state.work, blob); else { state.work.setor = 0; persist(); }
+  openCert();
+}
+document.addEventListener('change', ev => { if (ev.target.id === 'setorOk') { const b = $('setorGo'); if (b) b.disabled = !ev.target.checked; } });
 function studioCta() {
   return `<section class="cta-karya solo-part"><div><span class="ck-k">Langkah terakhir</span><h2>Karya Anda</h2><p>${state.work ? 'Karya Anda sudah tercatat. Sertifikat bisa dibuka kapan saja.' : 'Susun presentasi Anda di Studio, coba sebagai siswa, lalu unduh. Sertifikat diberikan dari karya itu.'}</p>
   <ol class="ck-steps"><li><b aria-hidden="true">1</b>Susun di Studio</li><li><b aria-hidden="true">2</b>Coba sebagai siswa</li><li><b aria-hidden="true">3</b>Unduh .h5p</li></ol>
